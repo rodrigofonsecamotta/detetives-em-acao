@@ -3,160 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>[hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
 <title>Detetives em Ação</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-/* Layout: cabeçalho do caso + trilha de 6 telas; cada tela é uma "mesa de detetive" com o guia à esquerda e a tarefa principal ao centro.
-   Visual único (paleta do documento), deliberadamente sem tema escuro. */
+/* Layout: cabeçalho do caso + trilha de 6 telas; cada tela é uma "mesa de detetive" com o guia em cima e a tarefa principal ao centro.
+   Visual único (paleta do documento), sem tema escuro. Público: 8 a 10 anos (texto grande, frases curtas). */
 :root{
   --navy:#23395B; --blue:#477998; --yellow:#F2C14E; --coral:#E58A65; --beige:#F4EBDD;
-  --paper:#FFFBF4; --ink:#23395B; --muted:#5d6f86; --line:#d9cbb4;
-  --ok:#2f7d5b; --ok-bg:#dff1e6; --bad:#b4472a; --bad-bg:#fbe2d8; --unk:#6b6f80; --unk-bg:#e8e6ef;
+  --paper:#FFFBF4; --ink:#23395B; --muted:#56677d; --line:#d9cbb4;
+  --ok:#2a7353; --ok-bg:#dff1e6; --bad:#a8401f; --bad-bg:#fbe2d8; --unk:#5f6374; --unk-bg:#e8e6ef;
   --b-if:#477998; --b-op:#E58A65; --b-cond:#F2C14E; --b-act:#2f7d5b;
-  --display:"Fredoka","Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
   --body:"Nunito","Segoe UI",system-ui,sans-serif;
   --r:14px;
   color-scheme:light;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{background:var(--beige);color:var(--ink)}
-body{font-family:var(--body);font-size:16px;line-height:1.5;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
-h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+body{margin:0;font-family:var(--body);font-size:18px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,[tabindex]:focus-visible,select:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto}
+button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto}
 
-/* Cabeçalho */
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-block:18px 12px}
-.logo{display:flex;align-items:center;gap:10px}
-.logo h1{font-size:1.7rem;color:var(--navy);letter-spacing:.01em}
-.logo small{display:block;font-family:var(--body);font-size:.78rem;font-weight:700;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
-.case-pill{margin-left:auto;display:flex;gap:10px;align-items:center;background:var(--navy);color:var(--beige);border-radius:999px;padding:6px 8px 6px 16px;font-weight:700;font-size:.9rem}
+.logo{display:flex;align-items:center;gap:10px;border:none;background:none;padding:0;text-align:left}
+.logo h1{font-size:1.8rem;color:var(--navy)}
+.logo small{display:block;font-family:var(--body);font-size:.78rem;font-weight:800;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+.case-pill{margin-left:auto;display:flex;gap:10px;align-items:center;background:var(--navy);color:var(--beige);border-radius:999px;padding:6px 8px 6px 16px;font-weight:800;font-size:.95rem}
 .case-pill b{background:var(--yellow);color:var(--navy);border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums}
 
-/* Trilha de telas */
 .trail{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
-.trail button{flex:1 0 auto;display:flex;align-items:center;gap:8px;border:2px solid var(--navy);background:var(--paper);border-radius:12px;padding:7px 12px;font-weight:700;font-size:.88rem;white-space:nowrap}
+.trail button{flex:1 0 auto;display:flex;align-items:center;gap:8px;border:2px solid var(--navy);background:var(--paper);border-radius:12px;padding:8px 12px;font-weight:800;font-size:.92rem;white-space:nowrap;min-height:46px}
 .trail button span{font-family:var(--display);background:var(--beige);border-radius:8px;padding:0 7px;font-variant-numeric:tabular-nums}
 .trail button[aria-current="page"]{background:var(--navy);color:var(--beige)}
 .trail button[aria-current="page"] span{background:var(--yellow);color:var(--navy)}
 
-/* Guia */
 .guide{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
-.guide svg{flex:0 0 auto;width:72px;height:72px}
-.bubble{position:relative;background:var(--paper);border:2px solid var(--navy);border-radius:var(--r);padding:10px 14px;max-width:70ch;min-width:0}
-.bubble::before{content:"";position:absolute;left:-10px;top:20px;width:16px;height:16px;background:var(--paper);border-left:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg)}
+.guide svg{flex:0 0 auto;width:76px;height:76px}
+.bubble{position:relative;background:var(--paper);border:2px solid var(--navy);border-radius:var(--r);padding:10px 16px;max-width:68ch;min-width:0;font-size:1.05rem;font-weight:600}
+.bubble::before{content:"";position:absolute;left:-10px;top:22px;width:16px;height:16px;background:var(--paper);border-left:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg)}
 .bubble strong{font-family:var(--display);color:var(--blue);display:block;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
 
-.screen h2{font-size:1.6rem;margin-bottom:4px}
-.lead{color:var(--muted);margin:0 0 16px;max-width:70ch}
-.panel{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);padding:16px}
-.panel h3{font-size:1.1rem;margin-bottom:10px}
+.screen h2{font-size:1.75rem;margin-bottom:4px}
+.lead{color:var(--muted);margin:0 0 16px;max-width:68ch;font-weight:600}
+.lead b{color:var(--ink)}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.panel h3{font-size:1.2rem;margin-bottom:10px}
 .grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
-@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
-.btn{border:none;background:var(--navy);color:var(--beige);border-radius:12px;padding:10px 18px;font-weight:800;font-size:1rem;box-shadow:0 3px 0 #10203a}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.btn{border:none;background:var(--navy);color:var(--beige);border-radius:12px;padding:11px 20px;font-weight:800;font-size:1.05rem;box-shadow:0 3px 0 #10203a;min-height:48px}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #10203a}
 .btn.alt{background:var(--yellow);color:var(--navy);box-shadow:0 3px 0 #b88c22}
 .btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy);box-shadow:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
-/* Feedback */
-.fb{border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:600}
+.fb{border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:700}
 .fb.ok{background:var(--ok-bg);color:var(--ok)}
 .fb.bad{background:var(--bad-bg);color:var(--bad)}
 .fb.info{background:#e3edf4;color:var(--navy)}
-.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:800;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:800;white-space:nowrap}
 .tag.v{background:var(--ok-bg);color:var(--ok)} .tag.f{background:var(--bad-bg);color:var(--bad)} .tag.u{background:var(--unk-bg);color:var(--unk)}
 
 /* 01 Central */
-.hero-case{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;background:var(--navy);color:var(--beige);border-radius:20px;padding:22px}
-.hero-case h2{font-size:2rem;color:var(--yellow)}
-.hero-case p{margin:8px 0 16px;max-width:52ch}
-.trophy-card{background:var(--blue);border-radius:16px;display:grid;place-items:center;padding:14px;min-height:180px}
+.hero-case{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;background:var(--navy);color:var(--beige);border-radius:20px;padding:22px}
+.hero-case h2{font-size:2.1rem;color:var(--yellow)}
+.hero-case .sub{font-family:var(--display);font-size:1.2rem;margin-top:2px}
+.hero-case p{margin:10px 0 16px;max-width:52ch}
+.concept-big{background:var(--blue);border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:16px;text-align:center}
+.concept-big .kw{font-size:1.6rem;padding:8px 18px}
+.concept-big p{margin:0;font-weight:700}
 @media (max-width:700px){.hero-case{grid-template-columns:minmax(0,1fr)}}
-.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.pillars div{background:var(--paper);border-radius:var(--r);padding:12px 14px;border:2px solid var(--line)}
-.pillars b{font-family:var(--display);font-size:1.05rem;display:block}
-@media (max-width:600px){.pillars{grid-template-columns:minmax(0,1fr)}}
 .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
 @media (max-width:760px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:440px){.phases{grid-template-columns:minmax(0,1fr)}}
-.phase{border:2px dashed var(--line);border-radius:var(--r);padding:12px;background:var(--paper)}
-.phase .num{font-family:var(--display);font-size:1.4rem;color:var(--coral)}
-.phase.locked{opacity:.65}
-.phase .concept{display:inline-block;margin-top:6px;background:var(--beige);border-radius:8px;padding:1px 8px;font-size:.8rem;font-weight:800}
-.phase.open{border-style:solid;border-color:var(--coral)}
+.phase{border:2px dashed var(--line);border-radius:var(--r);padding:12px;background:var(--paper);text-align:left;display:flex;flex-direction:column;gap:4px}
+.phase .num{font-family:var(--display);font-size:1.5rem;color:var(--coral);line-height:1}
+.phase b{font-size:1.02rem}
+.phase .sub2{font-size:.9rem;color:var(--muted);font-weight:700}
+.phase .concept{align-self:flex-start;background:var(--beige);border-radius:8px;padding:1px 8px;font-size:.82rem;font-weight:800}
+.phase .st{margin-top:auto;font-size:.88rem;font-weight:800}
+.phase.locked{opacity:.6;cursor:not-allowed}
+.phase.open{border-style:solid;border-color:var(--blue)}
+.phase.done{border-style:solid;border-color:var(--ok)}
+.phase.cur{outline:4px solid var(--yellow);outline-offset:2px}
+.teacher{margin-top:18px;font-size:.9rem;color:var(--muted);font-weight:700}
+.teacher button{border:none;background:none;text-decoration:underline;color:var(--blue);font-weight:800;padding:0}
 
 /* 02 Mapa */
-.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"sala corredor biblioteca" "informatica corredor patio";gap:10px;background:#e7dac4;border-radius:18px;padding:10px}
-@media (max-width:560px){.map{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"corredor corredor" "sala biblioteca" "informatica patio"}}
-.room{position:relative;min-height:130px;text-align:left;border:3px solid var(--navy);border-radius:14px;background:var(--paper);padding:12px;display:flex;flex-direction:column;gap:4px;transition:transform .15s}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#e7dac4;border-radius:18px;padding:10px}
+@media (max-width:560px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.room{position:relative;min-height:128px;text-align:left;border:3px solid var(--navy);border-radius:14px;background:var(--paper);padding:12px;display:flex;flex-direction:column;gap:4px;transition:transform .15s}
 .room:hover{transform:translateY(-2px)}
-.room h4{margin:0;font-family:var(--display);font-size:1.05rem}
-.room small{color:var(--muted);font-weight:600}
+.room h4{font-size:1.1rem}
+.room small{color:var(--muted);font-weight:700;font-size:.88rem}
 .room .tag{margin-top:auto;align-self:flex-start}
-.room[data-room="corredor"]{grid-area:corredor;background:repeating-linear-gradient(90deg,var(--paper) 0 28px,#f6eedf 28px 56px)}
-.room[data-room="sala"]{grid-area:sala}.room[data-room="biblioteca"]{grid-area:biblioteca}.room[data-room="informatica"]{grid-area:informatica}.room[data-room="patio"]{grid-area:patio;background:#e6f0df}
 .room.found{border-color:var(--ok)}
 .room.sel{outline:4px solid var(--yellow);outline-offset:2px}
+.room.puz::after{content:"Desafio";position:absolute;top:8px;right:8px;background:var(--coral);color:#fff;font-size:.7rem;font-weight:800;border-radius:6px;padding:1px 6px;letter-spacing:.04em;text-transform:uppercase}
 .inv{display:flex;flex-direction:column;gap:8px}
 .clue{display:flex;gap:10px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
-.clue .ico{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--yellow);font-family:var(--display);font-weight:700}
-.clue p{margin:0;font-size:.9rem}
+.clue .ico{flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--yellow);font-family:var(--display);font-weight:700}
+.clue p{margin:0;font-size:.95rem}
 .clue.empty{border-style:dashed;color:var(--muted);background:transparent}
-.objectives{margin:0;padding-left:20px}
+.objectives{margin:0;padding-left:22px}
 .objectives li.done{text-decoration:line-through;color:var(--muted)}
 
-/* Bloco de código visual */
 .code{display:flex;flex-direction:column;gap:8px;font-weight:800}
 .line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .kw{font-family:var(--display);color:#fff;background:var(--b-if);border-radius:10px;padding:6px 12px;letter-spacing:.03em}
 .kw.op{background:var(--b-op)}
 .kw.act{background:var(--b-act)}
-.part{border-radius:10px;padding:6px 12px;background:var(--b-cond);color:var(--navy);display:inline-flex;gap:8px;align-items:center}
-.switch{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;width:100%;text-align:left}
+.kw.else{background:var(--navy)}
+.part{border-radius:10px;padding:6px 12px;background:var(--b-cond);color:var(--navy);display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
+.part.do{background:#d9ead1}
+.ind{margin-left:22px}
+.switch{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;width:100%;text-align:left;min-height:52px}
 .switch .state{margin-left:auto}
+.switches{display:flex;flex-direction:column;gap:8px}
 
 /* 03 Laboratório */
 .palette{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:none;border-radius:10px;padding:8px 12px;font-weight:800;font-size:.92rem;box-shadow:0 2px 0 rgba(0,0,0,.18);touch-action:manipulation}
+.chip{border:none;border-radius:10px;padding:9px 13px;font-weight:800;font-size:.98rem;box-shadow:0 2px 0 rgba(0,0,0,.18);touch-action:manipulation;min-height:44px}
 .chip.cond{background:var(--b-cond);color:var(--navy)}
-.chip.op{background:var(--b-op);color:#fff;font-family:var(--display);letter-spacing:.04em}
+.chip.op{background:var(--b-op);color:#fff;font-family:var(--display);letter-spacing:.04em;min-width:56px}
 .chip.act{background:var(--b-act);color:#fff}
 .chip[draggable="true"]{cursor:grab}
-.slot{min-width:150px;min-height:40px;border:2px dashed var(--navy);border-radius:10px;padding:6px 10px;background:transparent;font-weight:700;color:var(--muted);text-align:left}
+.slot{min-width:160px;min-height:44px;border:2px dashed var(--navy);border-radius:10px;padding:6px 10px;background:transparent;font-weight:700;color:var(--muted);text-align:left}
 .slot.filled{border-style:solid;color:var(--navy)}
-.slot.filled.cond{background:var(--b-cond)} .slot.filled.op{background:var(--b-op);color:#fff;min-width:64px;font-family:var(--display)} .slot.filled.act{background:var(--b-act);color:#fff}
-.slot.op{min-width:64px}
+.slot.filled.cond{background:var(--b-cond)} .slot.filled.op{background:var(--b-op);color:#fff;font-family:var(--display)} .slot.filled.act{background:var(--b-act);color:#fff}
+.slot.op{min-width:72px}
 .slot.over,.slot.sel{outline:3px solid var(--coral);outline-offset:2px}
 .tbl-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-td.num{font-variant-numeric:tabular-nums}
+th{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .truth td,.truth th{text-align:center}
+.tip{background:#fff3cf;border-radius:12px;padding:10px 14px;font-weight:700;margin:0 0 12px}
 
 /* 04 Interrogatório */
 .suspects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media (max-width:720px){.suspects{grid-template-columns:minmax(0,1fr)}}
-.sus{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}
+.sus{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .sus header{display:flex;gap:12px;align-items:center}
-.sus header svg{width:58px;height:58px;flex:0 0 auto}
-.sus h3{font-size:1.2rem}
+.sus header svg{width:62px;height:62px;flex:0 0 auto}
+.sus h3{font-size:1.25rem}
 .sus header small{color:var(--muted);font-weight:700}
 .claim{border-left:4px solid var(--blue);padding:4px 0 4px 10px}
-.claim q{font-style:italic}
+.claim q{font-style:italic;font-weight:700}
 .marks{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.mark{border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-weight:800;font-size:.82rem}
+.mark{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.88rem;min-height:40px}
 .mark[aria-pressed="true"].v{background:var(--ok);border-color:var(--ok);color:#fff}
 .mark[aria-pressed="true"].f{background:var(--bad);border-color:var(--bad);color:#fff}
 .mark[aria-pressed="true"].u{background:var(--unk);border-color:var(--unk);color:#fff}
-.explain{font-size:.88rem;margin-top:6px;border-radius:10px;padding:6px 10px}
+.explain{font-size:.95rem;margin-top:6px;border-radius:10px;padding:6px 10px;font-weight:700}
 .explain.ok{background:var(--ok-bg);color:var(--ok)}.explain.bad{background:var(--bad-bg);color:var(--bad)}
 
 /* 05 Dedução */
@@ -165,35 +171,34 @@ td.num{font-variant-numeric:tabular-nums}
 .status-out{color:var(--muted);text-decoration:line-through}
 .hyp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
 @media (max-width:720px){.hyp{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.note{background:#fff7c9;border-radius:4px;padding:10px;box-shadow:0 3px 6px rgba(0,0,0,.18);transform:rotate(-1.2deg);font-weight:700}
+.note{background:#fff7c9;border-radius:4px;padding:10px;box-shadow:0 3px 6px rgba(0,0,0,.18);transform:rotate(-1.2deg);font-weight:800}
 .note:nth-child(even){transform:rotate(1.4deg);background:#ffe3d6}
 .note.out{opacity:.55}
 .note.out b{text-decoration:line-through}
-.note small{display:block;font-weight:600;color:var(--muted);margin-top:4px}
+.note small{display:block;font-weight:700;color:var(--muted);margin-top:4px}
 
 /* 06 Cartão */
 .card-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media (max-width:640px){.card-form{grid-template-columns:minmax(0,1fr)}}
 .field label{display:block;font-weight:800;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
 .opts{display:flex;flex-direction:column;gap:6px}
-.opt{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;text-align:left;font-weight:700}
+.opt{border:2px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;text-align:left;font-weight:700;min-height:46px}
 .opt[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:var(--beige)}
 .field.wide{grid-column:1/-1}
-.stamp{display:inline-block;font-family:var(--display);font-size:1.4rem;color:var(--ok);border:4px solid var(--ok);border-radius:10px;padding:4px 14px;transform:rotate(-4deg);margin-bottom:8px}
+.stamp{display:inline-block;font-family:var(--display);font-size:1.5rem;color:var(--ok);border:4px solid var(--ok);border-radius:10px;padding:4px 14px;transform:rotate(-4deg);margin-bottom:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .pop{animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.96)}to{transform:scale(1)}}
 </style>
 </head>
 <body>
-
 <div class="wrap">
   <header class="top">
-    <div class="logo">
-      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="#F2C14E" stroke="#23395B" stroke-width="4"/><circle cx="18" cy="18" r="7" fill="#FFFBF4"/><path d="M28 28 L40 40" stroke="#23395B" stroke-width="6" stroke-linecap="round"/></svg>
+    <button class="logo" data-go="central" aria-label="Ir para a central">
+      <svg width="46" height="46" viewBox="0 0 44 44" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="#F2C14E" stroke="#23395B" stroke-width="4"/><circle cx="18" cy="18" r="7" fill="#FFFBF4"/><path d="M28 28 L40 40" stroke="#23395B" stroke-width="6" stroke-linecap="round"/></svg>
       <div><h1>Detetives em Ação</h1><small>Lógica de programação na investigação</small></div>
-    </div>
-    <div class="case-pill">O troféu desaparecido <b id="pill-count">0/5 pistas</b></div>
+    </button>
+    <div class="case-pill"><span id="pill-title"></span><b id="pill-count"></b></div>
   </header>
   <nav class="trail" id="trail" aria-label="Telas do caso"></nav>
   <div class="guide">
@@ -212,6 +217,239 @@ td.num{font-variant-numeric:tabular-nums}
 
 <script>
 (function(){
+"use strict";
+/* =====================================================================
+   DADOS DOS CASOS
+   Cada caso tem: suspeitos, lugares (um com desafio), regra do laboratório,
+   afirmações do interrogatório, quadro de dedução e cartão de provas.
+   ===================================================================== */
+const CASES=[
+/* ---------------- 01 · SE ---------------- */
+{id:"apito",n:"01",title:"O objeto desaparecido",sub:"O apito do professor Rui",concept:"SE",
+ story:"Depois da chuva, o apito do professor Rui sumiu do banco da quadra. Três estudantes passaram por perto. Encontre as pistas!",
+ tip:"SE: quando a condição é verdadeira, a ação acontece. Quando é falsa, nada acontece.",
+ suspects:{
+  bia:{name:"Bia",color:"#d4a02b",local:"Quadra",attrs:{lama:true},look:{bag:"#3b6fc4"}},
+  caio:{name:"Caio",color:"#5c9a6e",local:"Cantina",attrs:{lama:false},look:{glasses:true}},
+  duda:{name:"Duda",color:"#8a6fb0",local:"Horta",attrs:{lama:true},look:{hat:"#E58A65"}}},
+ ficha:[{k:"lama",label:"Tênis sujo de lama"}],
+ conds:{lama:"tem tênis sujo de lama",escola:"estava na escola"},
+ acts:{inv:"Investigar",lib:"Liberar"},
+ lab:{layout:"se",mission:"Tem pegadas de lama perto do banco. Monte a regra: SE a pessoa tem tênis sujo de lama, ENTÃO investigar.",
+  expect:{bia:"inv",duda:"inv",caio:null},ok:"Isso! A Bia e a Duda têm lama no tênis, então serão investigadas. O Caio não tem, então nada acontece com ele."},
+ rooms:[
+  {k:"quadra",name:"Quadra",hint:"O banco onde estava o apito",clue:{ico:"P",title:"Pegadas de lama",text:"Pegadas de tênis com lama saem do banco e vão até o vestiário."}},
+  {k:"vestiario",name:"Vestiário",hint:"Está escuro aqui dentro",clue:{ico:"M",title:"Mochila azul",text:"Uma mochila azul com o nome “Bia”. Um cordão de apito aparece pelo zíper."},
+   puzzle:{kind:"expr",title:"Acender a luz",text:"Está escuro demais para procurar.",
+    conds:[{k:"luz",name:"Interruptor",label:"a luz estiver acesa",on:"Acesa",off:"Apagada"}],then:"procurar pistas"}},
+  {k:"cantina",name:"Cantina",hint:"Fila do lanche",clue:{ico:"T",title:"Tia da cantina",text:"“O Caio ficou na fila do lanche o intervalo todo.”"}},
+  {k:"horta",name:"Horta",hint:"Canteiros molhados",clue:{ico:"H",title:"Professora Lia",text:"“A Duda regou a horta comigo. Por isso o tênis dela ficou com lama.”"}}],
+ claims:{
+  bia:[{t:"Meu tênis está limpinho.",need:[],ans:"F",why:"A ficha mostra que o tênis da Bia está sujo de lama."},
+       {t:"Eu nem entrei no vestiário.",need:["vestiario"],ans:"F",why:"A mochila dela estava dentro do vestiário."}],
+  caio:[{t:"Fiquei na cantina o intervalo todo.",need:["cantina"],ans:"V",why:"A tia da cantina confirma."}],
+  duda:[{t:"Sujei meu tênis na horta.",need:["horta"],ans:"V",why:"A professora Lia confirma que a Duda regou a horta."}]},
+ ded:{rule:[["SE","tem álibi confirmado por uma pista"],["ENTÃO","descartar a hipótese"]],col:"Tênis sujo de lama",
+  rows:{bia:{need:["vestiario"],out:false,txt:"Mochila no vestiário"},caio:{need:["cantina"],out:true,txt:"Tia da cantina"},duda:{need:["horta"],out:true,txt:"Professora Lia"}},culprit:"bia"},
+ card:[
+  {f:"sus",label:"Quem pegou?",ok:["bia"],why:"Pense em quem sobrou no quadro de dedução."},
+  {f:"pista",label:"Pista principal",opts:{vestiario:"Mochila com cordão de apito",quadra:"Pegadas de lama",cantina:"Tia da cantina",horta:"Professora Lia"},ok:["vestiario","quadra"],why:"Escolha a pista que liga a pessoa ao apito."},
+  {f:"logic",label:"Lógica usada",wide:true,opts:{a:"SE tem tênis sujo de lama ENTÃO investigar",b:"SE estava na escola ENTÃO investigar",c:"SE estava na cantina ENTÃO investigar"},ok:["a"],
+   why:{b:"Todo mundo estava na escola. Essa condição não separa ninguém.",c:"O Caio estava na cantina e tem álibi. Essa regra investigaria a pessoa errada."}}],
+ ending:{title:"O apito voltou para o professor!",text:"A Bia achou o apito no chão da quadra e guardou na mochila para devolver depois. Mas ela esqueceu! Agora o professor Rui já pode apitar o jogo."}},
+
+/* ---------------- 02 · SE / SENÃO ---------------- */
+{id:"bolo",n:"02",title:"Quem está mentindo?",sub:"O bolo mordido",concept:"SE / SENÃO",
+ story:"O bolo da festa da turma apareceu com uma mordida enorme! Quatro estudantes estavam por perto. Quem não está contando a verdade?",
+ tip:"SE / SENÃO: se a condição é verdadeira, faz o ENTÃO. Se é falsa, faz o SENÃO. Sempre acontece uma das duas.",
+ suspects:{
+  theo:{name:"Theo",color:"#E58A65",local:"Sala de aula",attrs:{glace:true,bone:true},look:{hat:"#3b6fc4"}},
+  lara:{name:"Lara",color:"#8a6fb0",local:"Sala das merendeiras",attrs:{glace:true,bone:false},look:{apron:"#F2C14E"}},
+  gabi:{name:"Gabi",color:"#5c9a6e",local:"Refeitório",attrs:{glace:false,bone:false},look:{glasses:true}},
+  nico:{name:"Nico",color:"#d4a02b",local:"Refeitório",attrs:{glace:false,bone:true},look:{hat:"#3b6fc4"}}},
+ ficha:[{k:"glace",label:"Glacê na roupa"},{k:"bone",label:"Boné azul"}],
+ conds:{glace:"tem glacê de chocolate na roupa",bone:"usa boné azul",escola:"estava na escola"},
+ acts:{inv:"Investigar",lib:"Liberar"},
+ lab:{layout:"senao",mission:"O bolo é de chocolate. Monte a regra: SE a pessoa tem glacê na roupa, ENTÃO investigar. SENÃO, liberar.",
+  expect:{theo:"inv",lara:"inv",gabi:"lib",nico:"lib"},ok:"Muito bem! Theo e Lara têm glacê: vão para o ENTÃO. Gabi e Nico não têm: vão para o SENÃO."},
+ rooms:[
+  {k:"cozinha",name:"Cozinha",hint:"O bolo mordido está aqui",clue:{ico:"B",title:"Boné azul",text:"Ao lado do bolo, um boné azul com migalhas de chocolate."},
+   puzzle:{kind:"expr",title:"Entrar na cozinha",text:"A porta da cozinha pode estar trancada.",
+    conds:[{k:"porta",name:"Porta da cozinha",label:"a porta estiver aberta",on:"Aberta",off:"Trancada"}],then:"entrar na cozinha",else:"buscar a chave na secretaria"}},
+  {k:"merendeiras",name:"Sala das merendeiras",hint:"Onde o bolo foi decorado",clue:{ico:"N",title:"Dona Neide, a merendeira",text:"“A Lara me ajudou a decorar o bolo às 8h. Quando ela saiu, o bolo estava inteirinho.”"}},
+  {k:"refeitorio",name:"Refeitório",hint:"Mesas e jogos",clue:{ico:"J",title:"Inspetor Jorge",text:"“A Gabi e o Nico jogaram damas aqui até o sinal. Não saíram nenhuma vez.”"}},
+  {k:"secretaria",name:"Secretaria",hint:"Caderno de saídas",clue:{ico:"S",title:"Caderno de saídas",text:"“9h40: Theo saiu da sala para ir ao banheiro.” O banheiro fica ao lado da cozinha."}}],
+ claims:{
+  theo:[{t:"Fiquei na sala de aula o tempo todo.",need:["secretaria"],ans:"F",why:"O caderno de saídas mostra que o Theo saiu às 9h40."}],
+  lara:[{t:"Mexi no bolo só para decorar, bem cedinho.",need:["merendeiras"],ans:"V",why:"Dona Neide confirma: o bolo estava inteiro quando a Lara saiu."}],
+  gabi:[{t:"Joguei damas com o Nico até o sinal.",need:["refeitorio"],ans:"V",why:"O inspetor Jorge confirma."}],
+  nico:[{t:"Eu nem vi o bolo hoje.",need:[],ans:"?",why:"Nenhuma pista diz se o Nico viu o bolo. Às vezes a resposta certa é: ainda não sabemos."}]},
+ ded:{rule:[["SE","tem álibi confirmado"],["ENTÃO","descartar"],["SENÃO","manter na investigação"]],col:"Glacê na roupa",
+  rows:{theo:{need:["secretaria"],out:false,txt:"Saiu da sala às 9h40"},lara:{need:["merendeiras"],out:true,txt:"Dona Neide"},gabi:{need:["refeitorio"],out:true,txt:"Inspetor Jorge"},nico:{need:["refeitorio"],out:true,txt:"Inspetor Jorge"}},culprit:"theo"},
+ card:[
+  {f:"sus",label:"Quem mordeu?",ok:["theo"],why:"Pense em quem sobrou no quadro de dedução."},
+  {f:"pista",label:"Pista principal",opts:{cozinha:"Boné azul com migalhas",secretaria:"Caderno de saídas",merendeiras:"Dona Neide",refeitorio:"Inspetor Jorge"},ok:["cozinha","secretaria"],why:"Escolha a pista que liga a pessoa ao bolo."},
+  {f:"logic",label:"Lógica usada",wide:true,opts:{a:"SE tem glacê na roupa ENTÃO investigar SENÃO liberar",b:"SE usa boné azul ENTÃO foi ele",c:"SE estava na escola ENTÃO investigar SENÃO liberar"},ok:["a"],
+   why:{b:"O Nico também usa boné azul, e ele tem álibi. Uma pista sozinha pode enganar.",c:"Todo mundo estava na escola, então ninguém seria liberado."}}],
+ ending:{title:"Mistério da mordida resolvido!",text:"O Theo passou pela cozinha, viu o bolo e não resistiu. Ele pediu desculpas e ajudou a Dona Neide a fazer um bolo novo para a festa."}},
+
+/* ---------------- 03 · E ---------------- */
+{id:"atlas",n:"03",title:"O segredo da biblioteca",sub:"O atlas dos dinossauros",concept:"E",
+ story:"O Atlas dos Dinossauros, o livro mais raro da biblioteca, sumiu da estante trancada. Para abrir essa estante, é preciso a chave E a senha!",
+ tip:"E: a regra só é verdadeira quando as DUAS condições são verdadeiras.",
+ suspects:{
+  rafa:{name:"Rafa",color:"#E58A65",local:"Biblioteca",attrs:{cartao:true,ficou:true},look:{bag:"#5c9a6e"}},
+  iris:{name:"Íris",color:"#8a6fb0",local:"Portão",attrs:{cartao:true,ficou:false},look:{glasses:true}},
+  joana:{name:"Joana",color:"#d4a02b",local:"Sala de reforço",attrs:{cartao:true,ficou:true},look:{hat:"#E58A65"}},
+  mateus:{name:"Mateus",color:"#5c9a6e",local:"Quadra",attrs:{cartao:false,ficou:true},look:{bag:"#c8342a"}}},
+ ficha:[{k:"cartao",label:"Tem cartão da biblioteca"},{k:"ficou",label:"Ficou depois do sinal"}],
+ conds:{cartao:"tem cartão da biblioteca",ficou:"ficou depois do sinal",escola:"estava na escola"},
+ acts:{inv:"Investigar",lib:"Liberar"},
+ lab:{layout:"op",op:"E",mission:"O livro sumiu depois do sinal, e só quem tem cartão pode pegar a chave. Monte a regra: investigar quem tem cartão E ficou depois do sinal. SENÃO, liberar.",
+  expect:{rafa:"inv",joana:"inv",iris:"lib",mateus:"lib"},ok:"Certo! Só Rafa e Joana têm as duas coisas. A Íris tem cartão mas saiu cedo; o Mateus ficou mas não tem cartão."},
+ rooms:[
+  {k:"estante",name:"Estante especial",hint:"Trancada com chave e senha",clue:{ico:"D",title:"Marcador de dinossauro",text:"No lugar do atlas, um marcador de página com um T-rex e a letra “R”."},
+   puzzle:{kind:"expr",title:"Abrir a estante especial",text:"Vamos descobrir como alguém abriu a estante.",op:"E",
+    conds:[{k:"chave",name:"Chave",label:"tem a chave",on:"Na mão",off:"No balcão"},{k:"senha",name:"Senha",label:"digitou a senha certa",on:"Senha certa",off:"Sem senha"}],then:"abrir a estante"}},
+  {k:"balcao",name:"Balcão",hint:"Caderno da bibliotecária",clue:{ico:"C",title:"Caderno da chave",text:"“A chave da estante especial só é emprestada para quem tem cartão.” Ela foi usada às 12h20, depois do sinal."}},
+  {k:"reforco",name:"Sala de reforço",hint:"Aula extra de matemática",clue:{ico:"B",title:"Professora Bete",text:"“A Joana ficou comigo no reforço das 12h às 13h.”"}},
+  {k:"quadra",name:"Quadra",hint:"Treino de futsal",clue:{ico:"F",title:"Técnico Paulo",text:"“O Mateus treinou futsal depois do sinal. Ficou aqui o tempo todo.”"}},
+  {k:"portao",name:"Portão",hint:"O porteiro vê quem sai",clue:{ico:"Z",title:"Seu Zé, o porteiro",text:"“A Íris saiu às 12h, no sinal. O Rafa saiu às 12h30, com a mochila bem pesada.”"}}],
+ claims:{
+  rafa:[{t:"Tenho cartão E fui embora no sinal.",need:["portao"],ans:"F",why:"A primeira parte é verdadeira, mas o porteiro viu o Rafa sair às 12h30. Com E, basta uma parte falsa para a frase toda ser falsa."}],
+  iris:[{t:"Tenho cartão E saí no sinal.",need:["portao"],ans:"V",why:"As duas partes são verdadeiras: a ficha mostra o cartão e o porteiro viu a Íris sair às 12h."}],
+  joana:[{t:"Fiquei depois do sinal E estava no reforço.",need:["reforco"],ans:"V",why:"A professora Bete confirma as duas partes."}],
+  mateus:[{t:"Fiquei depois do sinal E não tenho cartão.",need:["quadra"],ans:"V",why:"O técnico confirma que ele ficou, e a ficha mostra que ele não tem cartão."}]},
+ ded:{rule:[["SE","tem álibi confirmado"],["ENTÃO","descartar"],["SENÃO","manter na investigação"]],col:"Cartão E ficou depois do sinal",
+  rows:{rafa:{need:["portao"],out:false,txt:"Saiu às 12h30 com mochila pesada"},iris:{need:["portao"],out:true,txt:"Saiu no sinal"},joana:{need:["reforco"],out:true,txt:"Professora Bete"},mateus:{need:["quadra"],out:true,txt:"Técnico Paulo"}},culprit:"rafa"},
+ card:[
+  {f:"sus",label:"Quem levou?",ok:["rafa"],why:"Pense em quem sobrou no quadro de dedução."},
+  {f:"pista",label:"Pista principal",opts:{estante:"Marcador com T-rex e letra R",portao:"Porteiro viu sair às 12h30",balcao:"Caderno da chave",reforco:"Professora Bete"},ok:["estante","portao"],why:"Escolha a pista que liga a pessoa ao livro."},
+  {f:"logic",label:"Lógica usada",wide:true,opts:{a:"SE tem cartão E ficou depois do sinal ENTÃO investigar",b:"SE tem cartão ENTÃO foi ele",c:"SE ficou depois do sinal ENTÃO foi ele"},ok:["a"],
+   why:{b:"A Íris e a Joana também têm cartão. Falta a segunda condição.",c:"O Mateus e a Joana também ficaram. Com uma condição só, a regra pega gente demais."}}],
+ ending:{title:"O atlas voltou para a estante!",text:"O Rafa pegou o atlas para mostrar os dinossauros para a irmã menor. Ele ia devolver no dia seguinte, mas esqueceu de anotar o empréstimo! Agora ele sabe: livro emprestado, livro anotado."}},
+
+/* ---------------- 04 · OU ---------------- */
+{id:"tinta",n:"04",title:"O mistério das câmeras",sub:"A tinta azul no corredor",concept:"OU",
+ story:"Uma lata de tinta azul virou no corredor, perto da sala de artes. Duas câmeras vigiam o corredor, mas uma delas está com defeito.",
+ tip:"OU: a regra é verdadeira quando PELO MENOS UMA condição é verdadeira.",
+ suspects:{
+  leo:{name:"Léo",color:"#5c9a6e",local:"Sala de música",attrs:{avental:true,tenis:false},look:{apron:"#ffffff"}},
+  sofia:{name:"Sofia",color:"#8a6fb0",local:"Corredor",attrs:{avental:false,tenis:true},look:{glasses:true}},
+  bruno:{name:"Bruno",color:"#d4a02b",local:"Biblioteca",attrs:{avental:false,tenis:false},look:{hat:"#c8342a"}},
+  clara:{name:"Clara",color:"#E58A65",local:"Sala de artes",attrs:{avental:true,tenis:true},look:{apron:"#ffffff"}}},
+ ficha:[{k:"avental",label:"Avental de artes"},{k:"tenis",label:"Tinta azul no tênis"}],
+ conds:{avental:"usa avental de artes",tenis:"tem tinta azul no tênis",escola:"estava na escola"},
+ acts:{inv:"Investigar",lib:"Liberar"},
+ lab:{layout:"op",op:"OU",mission:"A imagem da câmera está borrada. Dá para ver um avental de artes OU tinta azul no tênis. Monte a regra: investigar quem tem pelo menos uma dessas coisas. SENÃO, liberar.",
+  expect:{leo:"inv",sofia:"inv",clara:"inv",bruno:"lib"},ok:"Isso! Com OU, basta uma condição verdadeira. Léo, Sofia e Clara serão investigados. Só o Bruno é liberado."},
+ rooms:[
+  {k:"controle",name:"Sala das câmeras",hint:"Duas câmeras, uma com defeito",clue:{ico:"C",title:"Imagem borrada",text:"10h05: alguém de avental de artes carrega a lata e tropeça. Não dá para ver o rosto."},
+   puzzle:{kind:"expr",title:"Ver as gravações",text:"Basta uma câmera funcionando para ver o que aconteceu.",op:"OU",
+    conds:[{k:"cam1",name:"Câmera 1",label:"câmera 1 funciona",on:"Ligada",off:"Com defeito",locked:"A câmera 1 está quebrada e não liga. Será que você precisa dela?"},
+           {k:"cam2",name:"Câmera 2",label:"câmera 2 funciona",on:"Ligada",off:"Desligada"}],then:"ver as gravações"}},
+  {k:"musica",name:"Sala de música",hint:"Ensaio do coral",clue:{ico:"N",title:"Professora Nina",text:"“O Léo ensaiou no coral das 9h30 às 10h30. Veio direto da aula de artes, ainda de avental.”"}},
+  {k:"corredor",name:"Corredor",hint:"A poça de tinta azul",clue:{ico:"T",title:"Seu Toninho, o zelador",text:"“A Sofia pisou na tinta às 10h15, quando a lata já estava no chão. Nem viu a poça!”"}},
+  {k:"artes",name:"Sala de artes",hint:"Pincéis e latas de tinta",clue:{ico:"D",title:"Professor Davi",text:"“A Clara foi buscar a tinta azul no almoxarifado às 10h.”"}},
+  {k:"almox",name:"Almoxarifado",hint:"Panos e baldes",clue:{ico:"P",title:"Pano azul",text:"Um pano molhado de tinta azul, com a letra “C” bordada."}}],
+ claims:{
+  leo:[{t:"Estava no ensaio OU na sala de artes.",need:["musica"],ans:"V",why:"O Léo estava no ensaio. Com OU, basta uma parte verdadeira."}],
+  sofia:[{t:"Pisei na tinta OU passei longe dela.",need:["corredor"],ans:"V",why:"A primeira parte é verdadeira: o zelador viu a Sofia pisar. Com OU, isso basta."}],
+  bruno:[{t:"Fui à biblioteca OU à quadra.",need:[],ans:"?",why:"Nenhuma pista mostra onde o Bruno estava. Ainda não sabemos."}],
+  clara:[{t:"Às 10h05 eu estava na sala de artes OU no banheiro.",need:["artes","almox"],ans:"F",why:"Às 10h05 a Clara tinha saído para buscar a tinta. As duas partes são falsas, então a frase com OU é falsa."}]},
+ ded:{rule:[["SE","tem álibi confirmado"],["OU","não combina com a imagem da câmera"],["ENTÃO","descartar"],["SENÃO","manter na investigação"]],col:"Avental OU tinta no tênis",
+  rows:{leo:{need:["musica"],out:true,txt:"Professora Nina"},sofia:{need:["corredor"],out:true,txt:"Pisou depois, às 10h15"},bruno:{need:[],out:true,txt:"Não combina com a imagem"},clara:{need:["artes","almox"],out:false,txt:"Foi buscar a tinta às 10h"}},culprit:"clara"},
+ card:[
+  {f:"sus",label:"Quem derrubou?",ok:["clara"],why:"Pense em quem sobrou no quadro de dedução."},
+  {f:"pista",label:"Pista principal",opts:{almox:"Pano azul com a letra C",artes:"Professor Davi",controle:"Imagem borrada",corredor:"Seu Toninho"},ok:["almox","artes"],why:"A imagem não mostra o rosto. Escolha uma pista que aponte para a pessoa."},
+  {f:"logic",label:"Lógica usada",wide:true,opts:{a:"SE usa avental OU tem tinta no tênis ENTÃO investigar",b:"SE usa avental E tem tinta no tênis ENTÃO foi ela",c:"SE esteve no corredor ENTÃO foi ela"},ok:["a"],
+   why:{b:"A imagem estava borrada e não mostrava as duas coisas com certeza. Usar E é pedir mais do que a pista mostra.",c:"A Sofia também esteve no corredor, mas chegou depois do acidente."}}],
+ ending:{title:"Mistério da tinta resolvido!",text:"A Clara tropeçou carregando a lata e correu para buscar um pano. Ela queria limpar tudo antes que alguém escorregasse! Depois, a turma toda ajudou a deixar o corredor limpinho."}},
+
+/* ---------------- 05 · SENÃO SE ---------------- */
+{id:"pipoca",n:"05",title:"O culpado entre vários suspeitos",sub:"A fuga do hamster Pipoca",concept:"SENÃO SE",
+ story:"O Pipoca, hamster da turma, fugiu da gaiola! Alguém deixou a portinha aberta. Vamos achar o Pipoca e descobrir o que aconteceu.",
+ tip:"SENÃO SE: se a primeira condição é falsa, teste a próxima. O computador vai de cima para baixo e para na primeira verdadeira.",
+ suspects:{
+  vitor:{name:"Vitor",color:"#5c9a6e",local:"Sala de ciências",attrs:{cuidou:true,passou:true},look:{apron:"#ffffff"}},
+  helena:{name:"Helena",color:"#8a6fb0",local:"Pátio",attrs:{cuidou:false,passou:true},look:{glasses:true}},
+  yuri:{name:"Yuri",color:"#E58A65",local:"Cantina",attrs:{cuidou:false,passou:true},look:{hat:"#477998"}},
+  pietra:{name:"Pietra",color:"#d4a02b",local:"Biblioteca",attrs:{cuidou:false,passou:false},look:{bag:"#c8342a"}}},
+ ficha:[{k:"cuidou",label:"Cuidou do Pipoca hoje"},{k:"passou",label:"Passou pela sala de ciências"}],
+ conds:{cuidou:"cuidou do Pipoca hoje",passou:"passou pela sala de ciências",escola:"estava na escola"},
+ acts:{perg:"Perguntar sobre a gaiola",hora:"Conferir o horário",lib:"Liberar"},
+ lab:{layout:"senaose",mission:"Organize a investigação. SE cuidou do Pipoca hoje, ENTÃO perguntar sobre a gaiola. SENÃO SE passou pela sala de ciências, ENTÃO conferir o horário. SENÃO, liberar.",
+  expect:{vitor:"perg",helena:"hora",yuri:"hora",pietra:"lib"},order:["cuidou","passou"],
+  ok:"Perfeito! O Vitor parou na primeira condição. Helena e Yuri caíram no SENÃO SE. A Pietra foi para o SENÃO."},
+ rooms:[
+  {k:"ciencias",name:"Sala de ciências",hint:"A gaiola vazia do Pipoca",clue:{ico:"C",title:"Pipoca e a cenoura",text:"O Pipoca estava no armário, comendo cenoura! Tem outro pedaço de cenoura dentro da gaiola."},
+   puzzle:{kind:"chain",title:"Encontrar o Pipoca",text:"O detetive segue a primeira pista verdadeira.",
+    conds:[{k:"barulho",name:"Barulhinho no armário",label:"ouvir barulho no armário",on:"Escutando",off:"Silêncio"},
+           {k:"sementes",name:"Sementes no chão",label:"ver sementes no chão",on:"Vistas",off:"Não vistas"}],
+    chain:["abrir o armário","seguir as sementes"],else:"esperar mais um pouco"}},
+  {k:"mural",name:"Mural de cuidados",hint:"Quem cuidou do Pipoca",clue:{ico:"M",title:"Mural de cuidados",text:"“8h: Vitor deu ração e fechou a gaiola.” Embaixo: “9h: conferido, gaiola fechada. Prof. Sônia”"}},
+  {k:"patio",name:"Pátio",hint:"A turma voltou do passeio",clue:{ico:"S",title:"Professora Sônia",text:"“A Helena passou pela sala de ciências às 9h30, comigo e com a turma toda. A gaiola estava fechada.”"}},
+  {k:"cantina",name:"Cantina",hint:"Frutas e legumes",clue:{ico:"T",title:"Tia da cantina",text:"“O Yuri me pediu uma cenoura às 9h55. Disse que era para um amigo peludo!”"}},
+  {k:"biblioteca",name:"Biblioteca",hint:"Hora da leitura",clue:{ico:"R",title:"Bibliotecária Rosa",text:"“A Pietra leu aqui a manhã inteira. Nem saiu para o lanche.”"}}],
+ claims:{
+  vitor:[{t:"Fechei a gaiola às 8h.",need:["mural"],ans:"V",why:"O mural mostra isso, e a professora conferiu às 9h."}],
+  helena:[{t:"Passei pela sala, mas com a turma toda.",need:["patio"],ans:"V",why:"A professora Sônia confirma."}],
+  yuri:[{t:"Passei pela sala E não mexi na gaiola.",need:["cantina","ciencias"],ans:"F",why:"O Yuri pediu uma cenoura, e tinha cenoura dentro da gaiola. A segunda parte é falsa, então a frase com E é falsa."}],
+  pietra:[{t:"Fiquei na biblioteca a manhã toda.",need:["biblioteca"],ans:"V",why:"A bibliotecária Rosa confirma."}]},
+ ded:{rule:[["SE","a gaiola foi vista fechada depois que a pessoa passou"],["ENTÃO","descartar"],["SENÃO SE","a pessoa nunca passou pela sala"],["ENTÃO","descartar"],["SENÃO","manter na investigação"]],col:"Passou pela sala de ciências",colAttr:"passou",
+  rows:{vitor:{need:["mural"],out:true,txt:"Gaiola fechada às 9h"},helena:{need:["patio"],out:true,txt:"Gaiola fechada às 9h30"},yuri:{need:["cantina","ciencias"],out:false,txt:"Pediu cenoura às 9h55"},pietra:{need:["biblioteca"],out:true,txt:"Bibliotecária Rosa"}},culprit:"yuri"},
+ card:[
+  {f:"sus",label:"Quem abriu a gaiola?",ok:["yuri"],why:"Pense em quem sobrou no quadro de dedução."},
+  {f:"pista",label:"Pista principal",opts:{cantina:"Pedido de cenoura às 9h55",ciencias:"Cenoura dentro da gaiola",mural:"Mural de cuidados",patio:"Professora Sônia"},ok:["cantina","ciencias"],why:"Escolha a pista que liga a pessoa à gaiola."},
+  {f:"logic",label:"Lógica usada",wide:true,opts:{
+    a:"SE cuidou do Pipoca ENTÃO perguntar · SENÃO SE passou pela sala ENTÃO conferir horário · SENÃO liberar",
+    b:"SE passou pela sala ENTÃO conferir horário · SENÃO SE cuidou do Pipoca ENTÃO perguntar · SENÃO liberar",
+    c:"SE estava na escola ENTÃO foi ele"},ok:["a"],
+   why:{b:"Nessa ordem, o Vitor para na primeira condição e nunca chega na pergunta sobre a gaiola. A ordem importa!",c:"Todo mundo estava na escola. Essa condição não separa ninguém."}}],
+ ending:{title:"O Pipoca está de volta!",text:"O Yuri quis dar uma cenoura para o Pipoca e esqueceu de travar a portinha. O Pipoca saiu passeando e foi parar no armário. Agora a gaiola tem um aviso: “Feche a portinha!”"}},
+
+/* ---------------- 06 · COMBINAÇÃO ---------------- */
+{id:"trofeu",n:"06",title:"O grande mistério da escola",sub:"O troféu desaparecido",concept:"Combinação",
+ story:"Durante o intervalo, o troféu mais importante da escola sumiu da vitrine. Quatro estudantes circularam pela escola. Use tudo o que você aprendeu!",
+ tip:"Agora vale tudo: SE, SENÃO, E e OU. Lembre: com E, as duas precisam ser verdadeiras. Com OU, basta uma.",
+ suspects:{
+  lucas:{name:"Lucas",color:"#E58A65",local:"Corredor",attrs:{bone:true,mochila:false,corredor:true,biblioteca:false},look:{hat:"#c8342a"}},
+  marina:{name:"Marina",color:"#8a6fb0",local:"Biblioteca",attrs:{bone:false,mochila:false,corredor:false,biblioteca:true},look:{glasses:true}},
+  pedro:{name:"Pedro",color:"#5c9a6e",local:"Pátio",attrs:{bone:false,mochila:true,corredor:false,biblioteca:false},look:{bag:"#3b6fc4"}},
+  ana:{name:"Ana",color:"#d4a02b",local:"Sala de aula",attrs:{bone:false,mochila:true,corredor:false,biblioteca:false},look:{bag:"#3b6fc4"}}},
+ ficha:[{k:"bone",label:"Boné vermelho"},{k:"mochila",label:"Mochila azul"}],
+ conds:{bone:"usava boné vermelho",mochila:"usava mochila azul",corredor:"disse que estava no corredor",biblioteca:"disse que estava na biblioteca",escola:"estava na escola"},
+ acts:{inv:"Investigar suspeito",outra:"Buscar outra hipótese"},
+ lab:{layout:"op",op:"OU",mission:"A câmera mostrou alguém de boné vermelho OU mochila azul perto da vitrine. Monte uma regra para investigar quem combina com a imagem. SENÃO, buscar outra hipótese.",
+  expect:{lucas:"inv",pedro:"inv",ana:"inv",marina:"outra"},ok:"Regra certa! Lucas, Pedro e Ana combinam com a imagem. Atenção: combinar não prova que alguém é culpado. Só mostra quem continua sendo investigado."},
+ rooms:[
+  {k:"sala",name:"Sala de aula",hint:"Mochilas, carteiras e um bilhete",clue:{ico:"B",title:"Bilhete da Ana",text:"“Vou deixar o troféu brilhando para a festa de sexta! A.” Ao lado, uma flanela com pó de polir."}},
+  {k:"corredor",name:"Corredor",hint:"A vitrine do troféu fica aqui",clue:{ico:"P",title:"Pegadas brilhantes",text:"Pegadas com pó de polir saem da vitrine vazia e vão na direção da sala de aula."}},
+  {k:"biblioteca",name:"Biblioteca",hint:"Livro de registros",clue:{ico:"R",title:"Registro de empréstimo",text:"A Marina pegou um livro às 10h02 e só saiu às 10h25. A bibliotecária confirma."}},
+  {k:"patio",name:"Pátio",hint:"Jogo de bola no intervalo",clue:{ico:"T",title:"Professor Rui",text:"“O Pedro jogou bola comigo no pátio o intervalo inteiro.”"}},
+  {k:"informatica",name:"Sala de informática",hint:"Controle da câmera de segurança",clue:{ico:"C",title:"Imagens da câmera",text:"10h05: alguém de mochila azul abre a vitrine e sai com o troféu. 10h10: o Lucas, de boné vermelho, passa pelo corredor. A vitrine já está vazia."},
+   puzzle:{kind:"expr",title:"Ligar a câmera",text:"A câmera só funciona se as duas condições forem verdadeiras.",op:"E",
+    conds:[{k:"cabo",name:"Cabo de vídeo",label:"cabo conectado",on:"Conectado",off:"Solto na mesa"},{k:"bateria",name:"Bateria",label:"bateria carregada",on:"Carregada (100%)",off:"Descarregada (5%)"}],then:"ligar câmera"}}],
+ claims:{
+  lucas:[{t:"Passei pelo corredor às 10h10.",need:["informatica"],ans:"V",why:"A câmera mostra o Lucas no corredor às 10h10."},
+         {t:"Quando passei, a vitrine já estava vazia.",need:["informatica"],ans:"V",why:"Na imagem das 10h10, a vitrine já está vazia. O troféu saiu às 10h05."}],
+  marina:[{t:"Fiquei na biblioteca o intervalo todo.",need:["biblioteca"],ans:"V",why:"O registro mostra a Marina na biblioteca das 10h02 às 10h25."}],
+  pedro:[{t:"Joguei bola no pátio o intervalo todo.",need:["patio"],ans:"V",why:"O professor Rui confirma que o Pedro ficou no pátio."}],
+  ana:[{t:"Estive na sala de aula.",need:["sala"],ans:"V",why:"O bilhete dela estava na sala de aula, então ela esteve lá."},
+       {t:"Não saí da sala durante o intervalo.",need:["informatica","patio"],ans:"F",why:"A câmera mostra alguém de mochila azul no corredor às 10h05. O Pedro, que também usa mochila azul, estava no pátio."},
+       {t:"A frase toda: “Estive na sala E não saí de lá.”",need:["sala","informatica","patio"],ans:"F",why:"Com E, as duas partes precisam ser verdadeiras. Uma é falsa, então a frase toda é falsa. Isso não quer dizer que a Ana quis enganar alguém."}]},
+ ded:{rule:[["SE","tem álibi confirmado por uma pista"],["ENTÃO","descartar"],["SENÃO","manter na investigação"]],col:"Boné vermelho OU mochila azul",
+  rows:{lucas:{need:["informatica"],out:true,txt:"Passou às 10h10, depois do sumiço"},marina:{need:["biblioteca"],out:true,txt:"Registro da biblioteca"},pedro:{need:["patio"],out:true,txt:"Professor Rui no pátio"},ana:{need:["informatica","patio"],out:false,txt:"A câmera desmente a fala"}},culprit:"ana"},
+ card:[
+  {f:"sus",label:"Quem levou?",ok:["ana"],why:"Pense em quem sobrou no quadro de dedução."},
+  {f:"pista",label:"Pista",opts:{sala:"Bilhete da Ana",corredor:"Pegadas brilhantes",biblioteca:"Registro de empréstimo",patio:"Professor Rui"},ok:["sala","corredor"],why:"Escolha uma pista que liga a pessoa ao troféu."},
+  {f:"evid",label:"Evidência",opts:{informatica:"Imagens da câmera (10h05)",biblioteca:"Registro de empréstimo",patio:"Professor Rui"},ok:["informatica"],why:"Qual evidência mostra o momento em que o troféu saiu da vitrine?"},
+  {f:"logic",label:"Lógica usada",wide:true,opts:{a:"SE usava mochila azul E estava no corredor às 10h05 ENTÃO pode ter levado o troféu",b:"SE usava boné vermelho OU passou pelo corredor ENTÃO levou o troféu",c:"SE estava na escola ENTÃO levou o troféu"},ok:["a"],
+   why:{b:"Com OU, o Lucas também entraria na regra, e ele passou depois do sumiço. A regra está larga demais.",c:"Todos estavam na escola. Essa condição é verdadeira para todo mundo."}}],
+ ending:{title:"O troféu estava na sala de aula, brilhando!",text:"A Ana pegou o troféu às 10h05 para polir antes da festa de sexta e esqueceu de avisar. As pegadas brilhantes eram do pó de polir."}}
+];
+
+/* ===================================================================== */
 const SCREENS=[
   {id:"central",n:"01",name:"Central"},
   {id:"explorar",n:"02",name:"Exploração"},
@@ -220,350 +458,324 @@ const SCREENS=[
   {id:"deducao",n:"05",name:"Quadro de dedução"},
   {id:"provas",n:"06",name:"Cartão de provas"}
 ];
-const GUIDE={
-  central:"O troféu da escola sumiu durante o intervalo! Vamos usar lógica para descobrir o que aconteceu. Comece pela exploração.",
-  explorar:"Clique nos lugares da escola para procurar pistas. A câmera do corredor está desligada… será que dá para ligar?",
-  laboratorio:"Aqui a gente monta regras com blocos. Arraste ou toque num bloco e depois numa lacuna. Depois aperte Executar.",
-  interrogatorio:"Leia o que cada pessoa disse. Compare cada afirmação com as pistas: é verdadeira, falsa, ou ainda não sabemos?",
-  deducao:"Hora de cruzar as informações. Teste a regra e veja quais hipóteses continuam de pé.",
-  provas:"Monte seu cartão de provas. Não basta dizer quem foi: explique a lógica que leva até a resposta."
+const LAYOUTS={
+  se:[["SE",""],["c1"],["ENTÃO","act"],["a1"]],
+  senao:[["SE",""],["c1"],["ENTÃO","act"],["a1"],["SENÃO","else"],["a2"]],
+  op:[["SE",""],["c1"],["op"],["c2"],["ENTÃO","act"],["a1"],["SENÃO","else"],["a2"]],
+  senaose:[["SE",""],["c1"],["ENTÃO","act"],["a1"],["SENÃO SE",""],["c2"],["ENTÃO","act"],["a2"],["SENÃO","else"],["a3"]]
 };
-const SUS={
-  lucas:{name:"Lucas",local:"Corredor",acc:"Boné vermelho",bone:true,mochila:false,corredor:true,biblioteca:false,color:"#E58A65"},
-  marina:{name:"Marina",local:"Biblioteca",acc:"Sem boné vermelho",bone:false,mochila:false,corredor:false,biblioteca:true,color:"#8a6fb0"},
-  pedro:{name:"Pedro",local:"Pátio",acc:"Mochila azul",bone:false,mochila:true,corredor:false,biblioteca:false,color:"#5c9a6e"},
-  ana:{name:"Ana",local:"Sala de aula",acc:"Mochila azul",bone:false,mochila:true,corredor:false,biblioteca:false,color:"#d4a02b"}
-};
-const ROOMS={
-  sala:{name:"Sala de aula",hint:"Mochilas, carteiras e um bilhete",clue:{ico:"B",title:"Bilhete da Ana",text:"“Vou deixar o troféu brilhando para a festa de sexta! — A.” Ao lado, uma flanela com pó de polir."}},
-  corredor:{name:"Corredor",hint:"A vitrine do troféu fica aqui",clue:{ico:"P",title:"Pegadas brilhantes",text:"Pegadas com pó de polir saem da vitrine vazia e vão na direção da sala de aula."}},
-  biblioteca:{name:"Biblioteca",hint:"Livro de registros",clue:{ico:"R",title:"Registro de empréstimo",text:"Marina pegou um livro às 10h02 e só saiu às 10h25. A bibliotecária confirma."}},
-  patio:{name:"Pátio",hint:"Jogo de bola no intervalo",clue:{ico:"T",title:"Depoimento do professor Rui",text:"“O Pedro jogou bola comigo no pátio o intervalo inteiro.”"}},
-  informatica:{name:"Sala de informática",hint:"Controle da câmera de segurança",clue:{ico:"C",title:"Imagens da câmera",text:"10h05: alguém de mochila azul abre a vitrine e sai com o troféu. 10h10: Lucas, de boné vermelho, passa pelo corredor. A vitrine já está vazia."}}
-};
-const ROOM_ORDER=["sala","corredor","biblioteca","patio","informatica"];
+const slotKind=s=>s==="op"?"op":s[0]==="c"?"cond":"act";
+const slotsOf=l=>LAYOUTS[l].filter(x=>x.length===1).map(x=>x[0]);
 
-let S={found:[],selRoom:"corredor",cable:false,battery:false,camFb:null,
-  lab:{c1:null,op:null,c2:null,then:null,else:null},labRun:false,labSel:null,
-  marks:{},checked:false,dedRun:false,card:{},cardFb:null};
+/* ---------- Estado ---------- */
+const KEY="detetives-progresso";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({solved:S.solved,unlockAll:S.unlockAll,cur:S.cur}));}catch(e){}}
+const saved=load();
+let S={cur:saved.cur||CASES[0].id,solved:saved.solved||[],unlockAll:!!saved.unlockAll,cs:{}};
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.data&&hot.data.S)S=Object.assign(S,hot.data.S);
+if(hot&&hot.data&&hot.data.S)S=hot.data.S;
 if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
 
+const C=()=>CASES.find(c=>c.id===S.cur)||CASES[0];
+function cs(){const id=C().id;
+  if(!S.cs[id])S.cs[id]={found:[],sel:C().rooms[0].k,tog:{},puzFb:null,lab:{},labRun:false,labSel:null,marks:{},checked:false,dedRun:false,card:{},cardFb:null};
+  return S.cs[id];}
+const has=k=>cs().found.includes(k);
+const isOpen=i=>i===0||S.unlockAll||S.solved.includes(CASES[i-1].id);
 const $=s=>document.querySelector(s);
-const has=k=>S.found.includes(k);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tf=b=>b?'<span class="tag v">✓ Verdadeiro</span>':'<span class="tag f">✗ Falso</span>';
+const tv=b=>b?'<span class="tag v">V</span>':'<span class="tag f">F</span>';
+const attr=(k,c)=>c==="escola"?true:!!C().suspects[k].attrs[c];
 
-function portrait(k){const p=SUS[k];
-  let acc="";
-  if(p.bone)acc='<path d="M14 24 Q29 6 44 24 Z" fill="#c8342a"/><rect x="34" y="20" width="16" height="5" rx="2.5" fill="#c8342a"/>';
-  if(p.mochila)acc='<rect x="2" y="30" width="12" height="22" rx="4" fill="#3b6fc4"/><rect x="44" y="30" width="12" height="22" rx="4" fill="#3b6fc4"/>';
-  if(k==="marina")acc='<rect x="40" y="34" width="14" height="18" rx="2" fill="#23395B"/><rect x="42" y="36" width="10" height="14" fill="#F4EBDD"/>';
-  return `<svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="28" fill="#F4EBDD"/>${p.mochila?acc:""}<circle cx="29" cy="30" r="16" fill="${p.color}"/>${p.mochila?"":acc}<circle cx="23" cy="29" r="2.6" fill="#23395B"/><circle cx="35" cy="29" r="2.6" fill="#23395B"/><path d="M24 37 Q29 41 34 37" stroke="#23395B" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
-}
+function portrait(p){const L=p.look||{};let back="",front="";
+  if(L.bag)back=`<rect x="4" y="32" width="11" height="20" rx="4" fill="${L.bag}"/><rect x="43" y="32" width="11" height="20" rx="4" fill="${L.bag}"/>`;
+  const body=`<path d="M12 58 Q12 42 29 42 Q46 42 46 58 Z" fill="${L.apron?L.apron:"#477998"}" ${L.apron?'stroke="#23395B" stroke-width="1.5"':""}/>`;
+  if(L.hat)front+=`<path d="M15 24 Q29 7 43 24 Z" fill="${L.hat}"/><rect x="33" y="20" width="16" height="5" rx="2.5" fill="${L.hat}"/>`;
+  if(L.glasses)front+=`<circle cx="23" cy="28" r="5" fill="none" stroke="#23395B" stroke-width="2"/><circle cx="35" cy="28" r="5" fill="none" stroke="#23395B" stroke-width="2"/><path d="M28 28 H30" stroke="#23395B" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="28" fill="#F4EBDD"/>${back}${body}<circle cx="29" cy="28" r="14" fill="${p.color}"/>${front}<circle cx="23" cy="28" r="2.4" fill="#23395B"/><circle cx="35" cy="28" r="2.4" fill="#23395B"/><path d="M24 34 Q29 38 34 34" stroke="#23395B" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;}
 
 /* ---------- Navegação ---------- */
 function current(){const h=location.hash.slice(1);return SCREENS.some(s=>s.id===h)?h:"central";}
 function go(id){if(location.hash.slice(1)===id)render();else location.hash=id;window.scrollTo({top:0});}
-function renderTrail(){
+const GUIDE={
+  central:()=>"Escolha um caso no mapa. Cada caso ensina uma ideia nova de programação!",
+  explorar:()=>"Toque nos lugares para procurar pistas. Um deles tem um desafio de lógica.",
+  laboratorio:()=>C().tip,
+  interrogatorio:()=>"Compare cada frase com as pistas. Uma frase falsa nem sempre é mentira de propósito: às vezes a pessoa se enganou.",
+  deducao:()=>"Use a regra para descartar hipóteses. Quem sobrar ainda precisa de provas.",
+  provas:()=>"Explique como você chegou à resposta. Não basta dizer quem foi!"
+};
+function render(){
   const cur=current();
   $("#trail").innerHTML=SCREENS.map(s=>`<button data-go="${s.id}" ${s.id===cur?'aria-current="page"':""}><span>${s.n}</span>${s.name}</button>`).join("");
-  $("#pill-count").textContent=`${S.found.length}/5 pistas`;
-  $("#guide-text").textContent=GUIDE[cur];
+  $("#pill-title").textContent=`Caso ${C().n} · ${C().sub}`;
+  $("#pill-count").textContent=`${cs().found.length}/${C().rooms.length} pistas`;
+  $("#guide-text").textContent=GUIDE[cur]();
+  $("#screen").innerHTML=VIEWS[cur]();
 }
-function render(){renderTrail();const cur=current();$("#screen").innerHTML=VIEWS[cur]();(AFTER[cur]||(()=>{}))();}
 
 /* ---------- 01 Central ---------- */
-const PHASES=[
-  ["01","O objeto desaparecido","SE"],["02","Quem está mentindo?","SE / SENÃO"],["03","O segredo da biblioteca","E"],
-  ["04","O mistério das câmeras","OU"],["05","O culpado entre vários suspeitos","SENÃO SE"],["06","O grande mistério da escola","Combinação"]
-];
-function vCentral(){return `
-<section class="hero-case">
+function vCentral(){const c=C();const done=S.solved.includes(c.id);
+  return `<section class="hero-case">
   <div>
-    <span class="eyebrow" style="color:var(--yellow)">Caso demonstrativo</span>
-    <h2>O troféu desaparecido</h2>
-    <p>Durante o intervalo, o troféu mais importante da escola sumiu da vitrine. Quatro estudantes circularam pela escola nesse período. Investigue, monte regras e descubra o que aconteceu.</p>
-    <div class="row"><button class="btn alt" data-go="explorar">Jogar caso</button><span style="font-weight:700">${S.found.length} de 5 pistas encontradas</span></div>
+    <span class="eyebrow" style="color:var(--yellow)">Caso ${c.n}${done?" · resolvido":""}</span>
+    <h2>${c.title}</h2><div class="sub">${c.sub}</div>
+    <p>${c.story}</p>
+    <div class="row"><button class="btn alt" data-go="explorar">${cs().found.length?"Continuar caso":"Jogar caso"}</button><span style="font-weight:800">${cs().found.length} de ${c.rooms.length} pistas</span></div>
   </div>
-  <div class="trophy-card">
-    <svg viewBox="0 0 160 150" width="170" aria-label="Vitrine vazia do troféu"><rect x="20" y="10" width="120" height="130" rx="8" fill="#23395B"/><rect x="30" y="20" width="100" height="100" rx="4" fill="#cfe0ea"/><path d="M80 40 l0 0" /><ellipse cx="80" cy="112" rx="26" ry="5" fill="#9fb8c9"/><text x="80" y="76" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="40" font-weight="700" fill="#E58A65">?</text><rect x="44" y="124" width="72" height="10" rx="3" fill="#F2C14E"/></svg>
-  </div>
+  <div class="concept-big"><span class="eyebrow" style="color:var(--beige)">Ideia de programação</span><span class="kw">${c.concept}</span><p>${c.tip}</p></div>
 </section>
-<div class="pillars">
-  <div><b>Investigar</b>Explorar cenários e encontrar pistas.</div>
-  <div><b>Programar</b>Construir condições e combinar operadores.</div>
-  <div><b>Deduzir</b>Analisar evidências e solucionar casos.</div>
-</div>
 <h3 style="margin-top:22px">Mapa de casos</h3>
-<div class="phases">${PHASES.map((p,i)=>`<div class="phase ${i===0?"open":"locked"}"><div class="num">${p[0]}</div><b>${p[1]}</b><br><span class="concept">${p[2]}</span>${i===0?'<div style="margin-top:6px;font-size:.85rem;font-weight:700;color:var(--coral)">Disponível</div>':'<div style="margin-top:6px;font-size:.85rem;color:var(--muted)">Bloqueado</div>'}</div>`).join("")}</div>`;}
+<div class="phases">${CASES.map((p,i)=>{const open=isOpen(i),dn=S.solved.includes(p.id);
+  return `<button class="phase ${dn?"done":open?"open":"locked"} ${p.id===c.id?"cur":""}" data-case="${p.id}" ${open?"":'aria-disabled="true"'}>
+  <span class="num">${p.n}</span><b>${p.title}</b><span class="sub2">${p.sub}</span><span class="concept">${p.concept}</span>
+  <span class="st" style="color:${dn?"var(--ok)":open?"var(--blue)":"var(--muted)"}">${dn?"✓ Resolvido":open?"Disponível":"Bloqueado: resolva o caso anterior"}</span></button>`;}).join("")}</div>
+<p class="teacher">Professor ou responsável? <button data-teacher>${S.unlockAll?"Voltar a bloquear as fases":"Liberar todas as fases"}</button></p>`;}
 
 /* ---------- 02 Exploração ---------- */
-function vExplorar(){
-  const r=S.selRoom;
-  return `<h2>Exploração da escola</h2><p class="lead">Clique em um lugar para investigar. Cada pista vai para o seu inventário.</p>
+function vExplorar(){const c=C(),st=cs();const room=c.rooms.find(r=>r.k===st.sel)||c.rooms[0];const puz=c.rooms.find(r=>r.puzzle);
+  return `<h2>Exploração</h2><p class="lead">${c.story}</p>
 <div class="grid2">
   <div>
-    <div class="map">${ROOM_ORDER.map(k=>`<button class="room ${has(k)?"found":""} ${k===r?"sel":""}" data-room="${k}"><h4>${ROOMS[k].name}</h4><small>${ROOMS[k].hint}</small>${has(k)?'<span class="tag v">✓ Pista encontrada</span>':'<span class="tag u">Explorar</span>'}</button>`).join("")}</div>
-    <div class="panel pop" style="margin-top:14px" id="room-panel">${roomPanel(r)}</div>
+    <div class="map">${c.rooms.map(r=>`<button class="room ${has(r.k)?"found":""} ${r.k===room.k?"sel":""} ${r.puzzle?"puz":""}" data-room="${r.k}"><h4>${r.name}</h4><small>${r.hint}</small>${has(r.k)?'<span class="tag v">✓ Pista encontrada</span>':'<span class="tag u">Explorar</span>'}</button>`).join("")}</div>
+    <div class="panel pop" style="margin-top:14px">${roomPanel(room)}</div>
   </div>
   <aside class="panel">
     <h3>Objetivos</h3>
     <ul class="objectives">
-      <li class="${S.found.length>=4?"done":""}">Encontrar pistas nos cenários</li>
-      <li class="${has("informatica")?"done":""}">Ligar a câmera de segurança</li>
+      <li class="${st.found.length===c.rooms.length?"done":""}">Encontrar as pistas (${st.found.length}/${c.rooms.length})</li>
+      <li class="${has(puz.k)?"done":""}">Desafio: ${puz.puzzle.title.toLowerCase()}</li>
       <li>Levar as pistas para o interrogatório</li>
     </ul>
     <h3 style="margin-top:16px">Inventário de pistas</h3>
-    <div class="inv">${ROOM_ORDER.map(k=>has(k)?`<div class="clue"><div class="ico">${ROOMS[k].clue.ico}</div><div><b>${ROOMS[k].clue.title}</b><p>${ROOMS[k].clue.text}</p></div></div>`:`<div class="clue empty"><div class="ico" style="background:var(--beige)">?</div><p>Pista ainda não encontrada</p></div>`).join("")}</div>
+    <div class="inv">${c.rooms.map(r=>has(r.k)?`<div class="clue"><div class="ico">${r.clue.ico}</div><div><b>${r.clue.title}</b><p>${r.clue.text}</p></div></div>`:`<div class="clue empty"><div class="ico" style="background:var(--beige)">?</div><p>Pista ainda não encontrada</p></div>`).join("")}</div>
   </aside>
 </div>`;}
-function roomPanel(k){
-  if(k==="informatica"){
-    const ok=S.cable&&S.battery;
-    return `<span class="eyebrow">Desafio de exploração</span><h3>Ligar a câmera</h3>
-<p style="margin-top:0">A câmera só funciona se as <b>duas</b> condições forem verdadeiras.</p>
-<div class="code" style="margin-bottom:12px">
-  <div class="line"><span class="kw">SE</span><span class="part">cabo conectado ${tf(S.cable)}</span></div>
-  <div class="line"><span class="kw op">E</span><span class="part">bateria carregada ${tf(S.battery)}</span></div>
-  <div class="line"><span class="kw act">ENTÃO</span><span class="part" style="background:#d9ead1">ligar câmera</span></div>
-</div>
-<div class="row" style="flex-direction:column;align-items:stretch">
-  <button class="switch" data-toggle="cable"><b>Cabo de vídeo</b><span class="state">${S.cable?"Conectado":"Solto na mesa"}</span></button>
-  <button class="switch" data-toggle="battery"><b>Bateria</b><span class="state">${S.battery?"Carregada (100%)":"Descarregada (5%)"}</span></button>
-</div>
-<div class="row" style="margin-top:12px"><button class="btn" data-run-cam>Executar</button></div>
-${S.camFb?`<div class="fb ${S.camFb.ok?"ok":"bad"}">${S.camFb.msg}</div>`:""}`;
-  }
-  const R=ROOMS[k];
-  if(has(k))return `<span class="eyebrow">${R.name}</span><h3>${R.clue.title}</h3><p style="margin:0">${R.clue.text}</p>${k==="corredor"&&!has("informatica")?'<div class="fb info">Tem uma câmera apontada para a vitrine, mas está desligada. O controle fica na sala de informática.</div>':""}`;
-  return `<span class="eyebrow">${R.name}</span><h3>${R.hint}</h3><p style="margin-top:0">Algo aqui pode ajudar no caso.</p><button class="btn alt" data-search="${k}">Procurar com a lupa</button>`;
+function roomPanel(r){
+  if(r.puzzle&&!has(r.k))return puzzlePanel(r);
+  if(has(r.k))return `<span class="eyebrow">${r.name}</span><h3>${r.clue.title}</h3><p style="margin:0">${r.clue.text}</p>${r.puzzle&&cs().puzFb?`<div class="fb ok">${cs().puzFb.msg}</div>`:""}`;
+  return `<span class="eyebrow">${r.name}</span><h3>${r.hint}</h3><p style="margin-top:0">Algo aqui pode ajudar no caso.</p><button class="btn alt" data-search="${r.k}">Procurar com a lupa</button>`;
 }
-const tf=b=>b?'<span class="tag v">✓ Verdadeiro</span>':'<span class="tag f">✗ Falso</span>';
+function puzzlePanel(r){const P=r.puzzle,st=cs();const v=c=>!!st.tog[c.k];
+  let code="";
+  if(P.kind==="chain"){
+    code=`<div class="line"><span class="kw">SE</span><span class="part">${P.conds[0].label} ${tf(v(P.conds[0]))}</span></div>
+<div class="line ind"><span class="kw act">ENTÃO</span><span class="part do">${P.chain[0]}</span></div>
+<div class="line"><span class="kw">SENÃO SE</span><span class="part">${P.conds[1].label} ${tf(v(P.conds[1]))}</span></div>
+<div class="line ind"><span class="kw act">ENTÃO</span><span class="part do">${P.chain[1]}</span></div>
+<div class="line"><span class="kw else">SENÃO</span><span class="part do">${P.else}</span></div>`;
+  }else{
+    code=`<div class="line"><span class="kw">SE</span><span class="part">${P.conds[0].label} ${tf(v(P.conds[0]))}</span></div>`+
+    (P.conds[1]?`<div class="line"><span class="kw op">${P.op}</span><span class="part">${P.conds[1].label} ${tf(v(P.conds[1]))}</span></div>`:"")+
+    `<div class="line ind"><span class="kw act">ENTÃO</span><span class="part do">${P.then}</span></div>`+
+    (P.else?`<div class="line"><span class="kw else">SENÃO</span><span class="part do">${P.else}</span></div>`:"");
+  }
+  return `<span class="eyebrow">Desafio de exploração · ${r.name}</span><h3>${P.title}</h3>
+<p style="margin-top:0">${P.text}</p>
+<div class="code" style="margin-bottom:12px">${code}</div>
+<div class="switches">${P.conds.map(c=>`<button class="switch" data-toggle="${c.k}"><b>${c.name}</b><span class="state">${v(c)?c.on:c.off}</span></button>`).join("")}</div>
+<div class="row" style="margin-top:12px"><button class="btn" data-run-puz="${r.k}">Executar</button></div>
+${st.puzFb?`<div class="fb ${st.puzFb.ok?"ok":"bad"}">${st.puzFb.msg}</div>`:""}`;}
+function runPuzzle(r){const P=r.puzzle,st=cs();const v=c=>!!st.tog[c.k];let ok=false,msg="";
+  if(P.kind==="chain"){
+    if(v(P.conds[0])){ok=true;msg=`A primeira condição é verdadeira: ${P.chain[0]}! Como ela já deu verdadeiro, o SENÃO SE nem foi testado.`;}
+    else if(v(P.conds[1])){ok=true;msg=`A primeira deu falso, então o computador testou o SENÃO SE. Deu verdadeiro: ${P.chain[1]}!`;}
+    else msg=`As duas deram falso, então o SENÃO aconteceu: ${P.else}. Mude alguma coisa e tente de novo.`;
+  }else{
+    const a=v(P.conds[0]),b=P.conds[1]?v(P.conds[1]):null;
+    const res=b===null?a:(P.op==="E"?a&&b:a||b);
+    if(res){ok=true;msg=P.op==="E"?`As duas condições são verdadeiras, então o E deu verdadeiro: ${P.then}!`:P.op==="OU"?`Pelo menos uma condição é verdadeira, então o OU deu verdadeiro: ${P.then}!`:`A condição é verdadeira, então a ação aconteceu: ${P.then}!`;}
+    else{
+      if(P.op==="E"){const f=P.conds.filter(c=>!v(c)).map(c=>c.label);msg=`Com E, as duas partes precisam ser verdadeiras. Ainda está falso: ${f.join(" e ")}.`;}
+      else if(P.op==="OU")msg="Com OU, basta uma condição verdadeira, mas as duas estão falsas.";
+      else msg=`A condição “${P.conds[0].label}” está falsa.`;
+      msg=(P.else?`Deu falso, então o SENÃO aconteceu: ${P.else}. `:"Deu falso, então nada aconteceu. ")+msg;
+    }
+  }
+  if(ok){msg+=" Você achou uma pista!";if(!has(r.k))st.found.push(r.k);}
+  st.puzFb={ok,msg};
+}
 
 /* ---------- 03 Laboratório ---------- */
-const CONDS={
-  bone:"usava boné vermelho",mochila:"usava mochila azul",corredor:"disse que estava no corredor",biblioteca:"disse que estava na biblioteca",escola:"estava na escola"
-};
-const ACTS={inv:"Investigar suspeito",outra:"Buscar outra hipótese"};
-function evalCond(c,k){return c==="escola"?true:!!SUS[k][c];}
-function vLab(){
-  const L=S.lab;
-  const slot=(name,kind,label)=>{const v=L[name];let txt=label;
-    if(v){txt=kind==="cond"?CONDS[v]:kind==="op"?v:ACTS[v];}
-    return `<button class="slot ${kind} ${v?"filled":""} ${S.labSel===name?"sel":""}" data-slot="${name}" data-kind="${kind}" aria-label="Lacuna ${label}">${esc(txt)}</button>`;};
+function vLab(){const c=C(),st=cs(),L=st.lab,lay=c.lab.layout;
+  const slot=name=>{const kind=slotKind(name),v=L[name];
+    const label=kind==="cond"?"condição":kind==="op"?"E / OU":"ação";
+    const txt=v?(kind==="cond"?c.conds[v]:kind==="op"?v:c.acts[v]):label;
+    return `<button class="slot ${kind} ${v?"filled":""} ${st.labSel===name?"sel":""}" data-slot="${name}" aria-label="Lacuna: ${label}">${txt}</button>`;};
+  let lines="",buf="";
+  LAYOUTS[lay].forEach(x=>{
+    if(x.length===2){if(buf)lines+=`<div class="line${buf.ind?" ind":""}">${buf.h}</div>`;buf={h:`<span class="kw ${x[1]}">${x[0]}</span>`,ind:x[1]==="act"};}
+    else{if(x[0]==="op"){lines+=`<div class="line">${buf.h}</div>`;buf={h:"",ind:false};}buf.h+=slot(x[0]);}
+  });
+  lines+=`<div class="line${buf.ind?" ind":""}">${buf.h}</div>`;
+  const hasOp=lay==="op";
   return `<h2>Laboratório de lógica</h2>
-<p class="lead"><b>Missão:</b> a câmera mostrou alguém com <b>boné vermelho ou mochila azul</b> perto da vitrine. Monte uma regra que separe as pessoas compatíveis com essa imagem.</p>
+<p class="lead"><b>Missão:</b> ${c.lab.mission}</p>
 <div class="grid2">
   <div class="panel">
     <h3>Área de montagem</h3>
-    <div class="code">
-      <div class="line"><span class="kw">SE</span>${slot("c1","cond","condição")}</div>
-      <div class="line">${slot("op","op","E / OU")}${slot("c2","cond","condição")}</div>
-      <div class="line"><span class="kw act">ENTÃO</span>${slot("then","act","ação")}</div>
-      <div class="line"><span class="kw" style="background:var(--navy)">SENÃO</span>${slot("else","act","ação")}</div>
-    </div>
+    <div class="code">${lines}</div>
     <h3 style="margin-top:18px">Blocos</h3>
+    <p style="margin:0 0 8px;color:var(--muted);font-weight:700;font-size:.95rem">Arraste um bloco até a lacuna, ou toque no bloco para encaixar.</p>
     <div class="palette">
-      ${Object.entries(CONDS).map(([k,v])=>`<button class="chip cond" draggable="true" data-chip="${k}" data-kind="cond">${v}</button>`).join("")}
-      <button class="chip op" draggable="true" data-chip="E" data-kind="op">E</button>
-      <button class="chip op" draggable="true" data-chip="OU" data-kind="op">OU</button>
-      ${Object.entries(ACTS).map(([k,v])=>`<button class="chip act" draggable="true" data-chip="${k}" data-kind="act">${v}</button>`).join("")}
+      ${Object.entries(c.conds).map(([k,v])=>`<button class="chip cond" draggable="true" data-chip="${k}" data-kind="cond">${v}</button>`).join("")}
+      ${hasOp?`<button class="chip op" draggable="true" data-chip="E" data-kind="op">E</button><button class="chip op" draggable="true" data-chip="OU" data-kind="op">OU</button>`:""}
+      ${Object.entries(c.acts).map(([k,v])=>`<button class="chip act" draggable="true" data-chip="${k}" data-kind="act">${v}</button>`).join("")}
     </div>
     <div class="row" style="margin-top:16px"><button class="btn" data-lab-run>Executar regra</button><button class="btn ghost" data-lab-clear>Limpar</button></div>
-    <div id="lab-out">${S.labRun?labResult():""}</div>
+    <div>${st.labRun?labResult():""}</div>
   </div>
   <aside class="panel">
     <h3>Cola do detetive</h3>
-    <p style="margin-top:0"><b>E</b>: as duas condições precisam ser verdadeiras.<br><b>OU</b>: basta uma ser verdadeira.</p>
-    <div class="tbl-wrap"><table class="truth"><thead><tr><th>A</th><th>B</th><th>A E B</th><th>A OU B</th></tr></thead><tbody>
-      ${[[1,1],[1,0],[0,1],[0,0]].map(([a,b])=>`<tr><td>${tv(a)}</td><td>${tv(b)}</td><td>${tv(a&&b)}</td><td>${tv(a||b)}</td></tr>`).join("")}
-    </tbody></table></div>
+    <p class="tip">${c.tip}</p>
+    ${hasOp?`<div class="tbl-wrap"><table class="truth"><thead><tr><th>A</th><th>B</th><th>A E B</th><th>A OU B</th></tr></thead><tbody>
+      ${[[1,1],[1,0],[0,1],[0,0]].map(([a,b])=>`<tr><td>${tv(a)}</td><td>${tv(b)}</td><td>${tv(a&&b)}</td><td>${tv(a||b)}</td></tr>`).join("")}</tbody></table></div>`:""}
     <h3 style="margin-top:16px">Ficha dos suspeitos</h3>
-    <div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Local informado</th><th>Acessório</th></tr></thead><tbody>
-      ${Object.values(SUS).map(p=>`<tr><td><b>${p.name}</b></td><td>${p.local}</td><td>${p.acc}</td></tr>`).join("")}
+    <div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Local informado</th>${c.ficha.map(f=>`<th>${f.label}</th>`).join("")}</tr></thead><tbody>
+      ${Object.values(c.suspects).map(p=>`<tr><td><b>${p.name}</b></td><td>${p.local}</td>${c.ficha.map(f=>`<td>${p.attrs[f.k]?"Sim":"Não"}</td>`).join("")}</tr>`).join("")}
     </tbody></table></div>
   </aside>
 </div>`;}
-const tv=b=>b?'<span class="tag v">V</span>':'<span class="tag f">F</span>';
-function labResult(){
-  const L=S.lab;
-  const miss=[];
-  if(!L.c1)miss.push("a primeira condição");
-  if(L.op&&!L.c2)miss.push("a segunda condição (depois do "+L.op+")");
-  if(!L.op&&L.c2)miss.push("o operador E ou OU");
-  if(!L.then)miss.push("a ação do ENTÃO");
-  if(miss.length)return `<div class="fb bad">A regra ainda não está completa. Falta: ${miss.join(", ")}.</div>`;
-  const rows=Object.entries(SUS).map(([k,p])=>{
-    const a=evalCond(L.c1,k);const b=L.c2?evalCond(L.c2,k):null;
-    const r=b===null?a:(L.op==="E"?a&&b:a||b);
-    return {k,p,a,b,r,act:r?ACTS[L.then]:(L.else?ACTS[L.else]:"(nada acontece)")};
-  });
-  const pass=rows.filter(x=>x.r).map(x=>x.k).sort().join(",");
-  const target=["ana","lucas","pedro"].join(",");
+function runRule(L,lay,k){const v=x=>attr(k,x);
+  if(lay==="se")return {vals:[v(L.c1)],act:v(L.c1)?L.a1:null};
+  if(lay==="senao")return {vals:[v(L.c1)],act:v(L.c1)?L.a1:L.a2};
+  if(lay==="op"){const a=v(L.c1),b=v(L.c2),r=L.op==="E"?a&&b:a||b;return {vals:[a,b,r],act:r?L.a1:L.a2};}
+  const a=v(L.c1);if(a)return {vals:[a,null],act:L.a1};
+  const b=v(L.c2);return {vals:[a,b],act:b?L.a2:L.a3};
+}
+function labResult(){const c=C(),L=cs().lab,lay=c.lab.layout;
+  const miss=slotsOf(lay).filter(s=>!L[s]);
+  if(miss.length)return `<div class="fb bad">A regra ainda tem ${miss.length===1?"uma lacuna vazia":miss.length+" lacunas vazias"}. Preencha todas e execute de novo.</div>`;
+  const ks=Object.keys(c.suspects);
+  const rows=ks.map(k=>({k,p:c.suspects[k],...runRule(L,lay,k)}));
+  const wrong=rows.filter(x=>x.act!==c.lab.expect[x.k]);
+  const actName=a=>a?c.acts[a]:"(nada acontece)";
+  let head=`<th>Suspeito</th><th>${c.conds[L.c1]}</th>`;
+  if(lay==="op")head+=`<th>${c.conds[L.c2]}</th><th>${L.op}: resultado</th>`;
+  if(lay==="senaose")head+=`<th>SENÃO SE ${c.conds[L.c2]}</th>`;
+  head+="<th>Ação</th>";
+  const body=rows.map(x=>`<tr><td><b>${x.p.name}</b></td>${x.vals.map(v=>`<td>${v===null?'<span class="tag u">não testado</span>':tv(v)}</td>`).join("")}<td>${actName(x.act)}</td></tr>`).join("");
   let fb;
-  if(pass===target&&L.then==="inv")fb=`<div class="fb ok">Regra certa! Lucas, Pedro e Ana são <b>compatíveis</b> com a imagem. Atenção: isso não prova que alguém é culpado. Só mostra quem continua sendo investigado.</div>`;
+  if(!wrong.length)fb=`<div class="fb ok">${c.lab.ok}</div>`;
   else{
-    let why="Compare com a missão: a pessoa da câmera usava boné vermelho <b>ou</b> mochila azul.";
-    if(L.op==="E"&&((L.c1==="bone"&&L.c2==="mochila")||(L.c1==="mochila"&&L.c2==="bone")))why="Com <b>E</b>, a pessoa teria que usar boné vermelho <b>e também</b> mochila azul. Ninguém usa os dois, então a regra fica falsa para todos. Qual operador aceita uma das duas?";
-    else if(pass===target&&L.then!=="inv")why="Você separou as pessoas certas, mas a ação do ENTÃO deveria ser investigá-las.";
-    else if(L.c1==="escola"||L.c2==="escola")why="“Estava na escola” é verdadeiro para todo mundo, então essa condição sozinha não separa ninguém.";
+    let why="";
+    if(L.c1==="escola"||L.c2==="escola")why="“Estava na escola” é verdadeiro para todo mundo, então essa condição não separa ninguém.";
+    else if(lay==="op"&&L.op!==c.lab.op)why=c.lab.op==="OU"?"Com E, as duas condições precisam ser verdadeiras ao mesmo tempo. A missão pede quem tem pelo menos uma. Qual bloco faz isso?":"Com OU, basta uma condição verdadeira, então a regra pega gente demais. A missão pede as duas ao mesmo tempo.";
+    else if(lay==="senaose"&&c.lab.order&&L.c1===c.lab.order[1]&&L.c2===c.lab.order[0])why="A ordem importa! O computador para na primeira condição verdadeira.";
+    else{const x=wrong[0];why=`A regra mandou “${actName(x.act)}” para ${x.p.name}, mas a missão pede “${actName(c.lab.expect[x.k])}”. Confira a ficha e a missão.`;}
     fb=`<div class="fb bad">Ainda não. ${why}</div>`;
   }
-  return `<div class="tbl-wrap" style="margin-top:14px"><table><thead><tr><th>Suspeito</th><th>${esc(CONDS[L.c1])}</th>${L.c2?`<th>${L.op} ${esc(CONDS[L.c2])}</th>`:""}<th>Resultado</th><th>Ação</th></tr></thead><tbody>
-  ${rows.map(x=>`<tr><td><b>${x.p.name}</b></td><td>${tv(x.a)}</td>${L.c2?`<td>${tv(x.b)}</td>`:""}<td>${tv(x.r)}</td><td>${x.act}</td></tr>`).join("")}
-  </tbody></table></div>${fb}`;
+  return `<div class="tbl-wrap" style="margin-top:14px"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${fb}`;
 }
-function placeChip(kind,val,target){
-  const L=S.lab;
-  let slot=target;
-  if(!slot||document.querySelector(`[data-slot="${slot}"]`).dataset.kind!==kind){
-    const order={cond:["c1","c2"],op:["op"],act:["then","else"]}[kind];
-    slot=order.find(s=>!L[s])||order[order.length-1];
-  }
-  L[slot]=val;S.labSel=null;S.labRun=false;render();
+function placeChip(kind,val,target){const st=cs(),L=st.lab,lay=C().lab.layout;
+  let slot=target&&slotKind(target)===kind?target:null;
+  if(!slot){const order=slotsOf(lay).filter(s=>slotKind(s)===kind);if(!order.length)return;slot=order.find(s=>!L[s])||order[order.length-1];}
+  L[slot]=val;st.labSel=null;st.labRun=false;render();
 }
 
 /* ---------- 04 Interrogatório ---------- */
-const CLAIMS={
-  lucas:[{id:"l1",t:"Passei pelo corredor às 10h10.",need:["informatica"],ans:"V",why:"A câmera mostra o Lucas no corredor às 10h10."},
-         {id:"l2",t:"Quando passei, a vitrine já estava vazia.",need:["informatica"],ans:"V",why:"Na imagem das 10h10, a vitrine já está vazia. O troféu saiu às 10h05."}],
-  marina:[{id:"m1",t:"Fiquei na biblioteca o intervalo todo.",need:["biblioteca"],ans:"V",why:"O registro mostra Marina na biblioteca das 10h02 às 10h25."}],
-  pedro:[{id:"p1",t:"Joguei bola no pátio o intervalo todo.",need:["patio"],ans:"V",why:"O professor Rui confirma que Pedro ficou no pátio."}],
-  ana:[{id:"a1",t:"Estive na sala de aula.",need:["sala"],ans:"V",why:"O bilhete dela estava na sala de aula, então ela esteve lá."},
-       {id:"a2",t:"Não saí da sala durante o intervalo.",need:["informatica","patio"],ans:"F",why:"A câmera mostra alguém de mochila azul no corredor às 10h05. Pedro, que também usa mochila azul, estava no pátio."},
-       {id:"a3",t:"Afirmação completa: “Estive na sala E não saí de lá.”",need:["sala","informatica","patio"],ans:"F",why:"Com E, as duas partes precisam ser verdadeiras. Uma delas é falsa, então a frase toda é falsa. Isso não quer dizer que a Ana quis enganar alguém. Ainda precisamos entender o motivo."}]
-};
-function expected(c){return c.need.every(has)?c.ans:"?";}
-function vInter(){return `<h2>Interrogatório</h2>
-<p class="lead">Marque cada afirmação. Use <b>?</b> quando ainda não houver pista suficiente para decidir.</p>
-<div class="suspects">${Object.keys(SUS).map(k=>{const p=SUS[k];return `<article class="sus"><header>${portrait(k)}<div><h3>${p.name}</h3><small>Local informado: ${p.local} · ${p.acc}</small></div></header>
-${CLAIMS[k].map(c=>{const m=S.marks[c.id];const ex=expected(c);let exp="";
-  if(S.checked&&m){const ok=m===ex;
-    exp=`<div class="explain ${ok?"ok":"bad"}">${ok?"Certo. ":"Revise. "}${ex==="?"?"Ainda falta pista para decidir: procure em "+c.need.filter(n=>!has(n)).map(n=>ROOMS[n].name).join(" e ")+".":c.why}</div>`;}
-  return `<div class="claim"><q>${c.t}</q><div class="marks" role="group" aria-label="Classificar afirmação">
-  <button class="mark v" data-mark="${c.id}" data-val="V" aria-pressed="${m==="V"}">✓ Verdadeiro</button>
-  <button class="mark f" data-mark="${c.id}" data-val="F" aria-pressed="${m==="F"}">✗ Falso</button>
-  <button class="mark u" data-mark="${c.id}" data-val="?" aria-pressed="${m==="?"}">? Ainda não sabemos</button></div>${exp}</div>`;}).join("")}
+const expected=c=>c.need.every(has)?c.ans:"?";
+function vInter(){const c=C(),st=cs();
+  return `<h2>Interrogatório</h2>
+<p class="lead">Marque cada frase como <b>verdadeira</b>, <b>falsa</b> ou <b>ainda não sabemos</b>. Use “ainda não sabemos” quando faltar pista para decidir.</p>
+<div class="suspects">${Object.keys(c.suspects).map(k=>{const p=c.suspects[k];
+  return `<article class="sus"><header>${portrait(p)}<div><h3>${p.name}</h3><small>Disse que estava: ${p.local}</small></div></header>
+${c.claims[k].map((cl,i)=>{const id=k+i,m=st.marks[id],ex=expected(cl);let exp="";
+  if(st.checked&&m){const ok=m===ex;const missing=cl.need.filter(n=>!has(n));
+    const why=ex==="?"&&missing.length?"Ainda falta pista para decidir. Procure em: "+missing.map(n=>c.rooms.find(r=>r.k===n).name).join(" e ")+".":cl.why;
+    exp=`<div class="explain ${ok?"ok":"bad"}">${ok?"Certo! ":"Pense de novo. "}${ok||ex==="?"?why:"Compare com as pistas do inventário."}</div>`;}
+  return `<div class="claim"><q>${cl.t}</q><div class="marks" role="group" aria-label="Classificar a frase">
+  <button class="mark v" data-mark="${id}" data-val="V" aria-pressed="${m==="V"}">✓ Verdadeira</button>
+  <button class="mark f" data-mark="${id}" data-val="F" aria-pressed="${m==="F"}">✗ Falsa</button>
+  <button class="mark u" data-mark="${id}" data-val="?" aria-pressed="${m==="?"}">? Ainda não sabemos</button></div>${exp}</div>`;}).join("")}
 </article>`;}).join("")}</div>
-<div class="row" style="margin-top:16px"><button class="btn" data-check>Conferir com as pistas</button><span style="color:var(--muted);font-weight:600">${S.found.length}/5 pistas no inventário</span></div>`;}
+<div class="row" style="margin-top:16px"><button class="btn" data-check>Conferir com as pistas</button><span style="color:var(--muted);font-weight:700">${st.found.length}/${c.rooms.length} pistas no inventário</span></div>`;}
 
 /* ---------- 05 Dedução ---------- */
-function facts(k){
-  const cam=has("informatica");
-  const compat=SUS[k].bone||SUS[k].mochila;
-  let alibi="?";
-  if(k==="marina")alibi=has("biblioteca")?"V":"?";
-  if(k==="pedro")alibi=has("patio")?"V":"?";
-  if(k==="lucas")alibi=cam?"V":"?";
-  if(k==="ana")alibi=(cam&&has("patio"))?"F":"?";
-  return {compat,alibi};
-}
-const ALIBI_TXT={lucas:"Passou às 10h10, depois do sumiço",marina:"Registro da biblioteca",pedro:"Professor Rui no pátio",ana:"Câmera desmente a fala"};
-function vDed(){
-  const rows=Object.keys(SUS).map(k=>{const f=facts(k);const out=S.dedRun&&f.alibi==="V";return {k,f,out};});
+function vDed(){const c=C(),st=cs(),D=c.ded;
+  const rows=Object.keys(c.suspects).map(k=>{const r=D.rows[k];const known=r.need.every(has);const col=colVal(k);return {k,r,known,col,out:st.dedRun&&known&&r.out};});
+  const lines=D.rule.map(([kw,t])=>{const cls=kw==="ENTÃO"?"act":kw==="SENÃO"?"else":kw==="E"||kw==="OU"?"op":"";
+    return `<div class="line${cls==="act"?" ind":""}"><span class="kw ${cls}">${kw}</span><span class="part ${cls==="act"||cls==="else"?"do":""}">${t}</span></div>`;}).join("");
   return `<h2>Quadro de dedução</h2>
-<p class="lead">Cada linha é uma hipótese. Aplique a regra para eliminar quem tem álibi confirmado.</p>
+<p class="lead">Cada bilhete é uma hipótese. Aplique a regra para descartar quem tem álibi.</p>
 <div class="board"><div class="panel">
-  <div class="code" style="margin-bottom:12px">
-    <div class="line"><span class="kw">SE</span><span class="part">tem álibi confirmado por uma pista</span></div>
-    <div class="line"><span class="kw act">ENTÃO</span><span class="part" style="background:#d9ead1">descartar hipótese</span></div>
-    <div class="line"><span class="kw" style="background:var(--navy)">SENÃO</span><span class="part" style="background:#d9ead1">manter na investigação</span></div>
-  </div>
-  <div class="tbl-wrap"><table><thead><tr><th>Hipótese</th><th>Boné vermelho OU mochila azul</th><th>Álibi confirmado</th><th>Resultado</th></tr></thead><tbody>
-  ${rows.map(({k,f,out})=>`<tr><td class="${out?"status-out":""}"><b>Foi ${SUS[k].name}?</b></td><td>${tv(f.compat)}</td><td>${f.alibi==="?"?'<span class="tag u">? falta pista</span>':(f.alibi==="V"?'<span class="tag v">✓ '+ALIBI_TXT[k]+'</span>':'<span class="tag f">✗ '+ALIBI_TXT[k]+'</span>')}</td><td>${!S.dedRun?"–":f.alibi==="?"?'<span class="tag u">Não dá para decidir</span>':out?"Descartar":"<b>Manter</b>"}</td></tr>`).join("")}
+  <div class="code" style="margin-bottom:12px">${lines}</div>
+  <div class="tbl-wrap"><table><thead><tr><th>Hipótese</th><th>${D.col}</th><th>O que as pistas dizem</th><th>Resultado</th></tr></thead><tbody>
+  ${rows.map(x=>`<tr><td class="${x.out?"status-out":""}"><b>Foi ${c.suspects[x.k].name}?</b></td><td>${tv(x.col)}</td>
+   <td>${!x.known?'<span class="tag u">? falta pista</span>':x.r.out?`<span class="tag v">✓ ${x.r.txt}</span>`:`<span class="tag f">✗ ${x.r.txt}</span>`}</td>
+   <td>${!st.dedRun?"–":!x.known?'<span class="tag u">Não dá para decidir</span>':x.r.out?"Descartar":"<b>Manter</b>"}</td></tr>`).join("")}
   </tbody></table></div>
   <div class="row" style="margin-top:12px"><button class="btn" data-ded-run>Testar regra</button></div>
-  ${S.dedRun?dedFb(rows):""}
+  ${st.dedRun?(rows.some(x=>!x.known)?`<div class="fb info">Faltam pistas para decidir sobre ${rows.filter(x=>!x.known).map(x=>c.suspects[x.k].name).join(", ")}. Volte à exploração e procure mais.</div>`:`<div class="fb ok">Só uma hipótese continua aberta: <b>${c.suspects[D.culprit].name}</b>. Agora monte o cartão de provas e explique a sua lógica.</div>`):""}
 </div>
-<div class="hyp">${rows.map(({k,out})=>`<div class="note ${out?"out":""}"><b>Foi ${SUS[k].name}?</b><small>${!S.dedRun?"Ainda não testado":out?"Descartada":"Continua aberta"}</small></div>`).join("")}</div>
+<div class="hyp">${rows.map(x=>`<div class="note ${x.out?"out":""}"><b>Foi ${c.suspects[x.k].name}?</b><small>${!st.dedRun?"Ainda não testada":!x.known?"Falta pista":x.out?"Descartada":"Continua aberta"}</small></div>`).join("")}</div>
 </div>`;}
-function dedFb(rows){
-  const unk=rows.filter(r=>r.f.alibi==="?");
-  if(unk.length)return `<div class="fb info">Faltam pistas para decidir sobre ${unk.map(r=>SUS[r.k].name).join(", ")}. Volte à exploração e procure mais.</div>`;
-  return `<div class="fb ok">Só uma hipótese continua aberta: <b>Ana</b>. Agora monte o cartão de provas e explique a sua lógica.</div>`;
-}
+function colVal(k){const c=C();return c.ded.colAttr?attr(k,c.ded.colAttr):c.lab.expect[k]==="inv";}
 
 /* ---------- 06 Cartão de provas ---------- */
-const CARD={
-  sus:{label:"Suspeito",opts:Object.fromEntries(Object.entries(SUS).map(([k,p])=>[k,p.name])),ok:["ana"]},
-  pista:{label:"Pista",opts:{sala:"Bilhete da Ana",corredor:"Pegadas brilhantes",biblioteca:"Registro de empréstimo",patio:"Depoimento do professor Rui"},ok:["sala","corredor"]},
-  evid:{label:"Evidência",opts:{informatica:"Imagens da câmera (10h05)",biblioteca:"Registro de empréstimo",patio:"Depoimento do professor Rui"},ok:["informatica"]},
-  logic:{label:"Lógica utilizada",wide:true,opts:{
-    a:"SE usava mochila azul E estava no corredor às 10h05 ENTÃO pode ter levado o troféu",
-    b:"SE usava boné vermelho OU passou pelo corredor ENTÃO levou o troféu",
-    c:"SE estava na escola ENTÃO levou o troféu"},ok:["a"]}
-};
-const CARD_WHY={
-  sus:"Pense em quem sobrou no quadro de dedução.",
-  pista:"Escolha uma pista que liga essa pessoa ao troféu.",
-  evid:"Qual evidência mostra o momento em que o troféu saiu da vitrine?",
-  logic:{b:"Com OU, o Lucas também entraria na regra, e ele passou depois do sumiço. A regra está larga demais.",c:"Todos estavam na escola. Essa condição é verdadeira para todo mundo e não separa ninguém."}
-};
-function vProvas(){
-  const C=S.card;
-  if(S.cardFb&&S.cardFb.solved)return `<h2>Cartão de provas</h2><div class="panel pop" style="max-width:720px">
+function vProvas(){const c=C(),st=cs();
+  if(st.cardFb&&st.cardFb.solved){const idx=CASES.indexOf(c),next=CASES[idx+1];
+    return `<h2>Cartão de provas</h2><div class="panel pop" style="max-width:740px">
 <span class="stamp">CASO RESOLVIDO</span>
-<h3>O troféu estava na sala de aula, brilhando!</h3>
-<p>A Ana pegou o troféu às 10h05 para polir antes da festa de sexta e esqueceu de avisar. As pegadas brilhantes eram do pó de polir.</p>
-<p><b>Sua lógica:</b> ${CARD.logic.opts.a}.</p>
-<p style="margin-bottom:0"><b>Conceitos usados no caso:</b> SE, SENÃO, E, OU e comparação de afirmações com evidências.</p>
-<div class="row" style="margin-top:14px"><button class="btn" data-reset>Jogar de novo</button><button class="btn ghost" data-go="central">Voltar à central</button></div></div>`;
+<h3>${c.ending.title}</h3>
+<p>${c.ending.text}</p>
+<p><b>Sua lógica:</b> ${c.card.find(f=>f.f==="logic").opts.a}.</p>
+<p style="margin-bottom:0"><b>Ideia de programação deste caso:</b> ${c.concept}.</p>
+<div class="row" style="margin-top:14px">${next?`<button class="btn alt" data-case-go="${next.id}">Próximo caso: ${next.title}</button>`:`<span class="tag v" style="font-size:1rem;padding:6px 14px">Você resolveu todos os casos!</span>`}<button class="btn ghost" data-reset>Jogar este caso de novo</button></div></div>`;}
+  const sel=st.card;
   return `<h2>Cartão de provas</h2>
-<p class="lead">Preencha os quatro campos e conclua o caso. O detetive precisa mostrar como chegou à resposta.</p>
+<p class="lead">Preencha o cartão e conclua o caso. O detetive precisa mostrar como chegou à resposta.</p>
 <div class="panel"><div class="card-form">
-${Object.entries(CARD).map(([f,d])=>`<div class="field ${d.wide?"wide":""}"><label id="lb-${f}">${d.label}</label><div class="opts" role="group" aria-labelledby="lb-${f}">
-${Object.entries(d.opts).map(([k,v])=>`<button class="opt" data-card="${f}" data-val="${k}" aria-pressed="${C[f]===k}">${v}</button>`).join("")}
-</div>${S.cardFb&&S.cardFb[f]?`<div class="explain bad">${S.cardFb[f]}</div>`:""}</div>`).join("")}
+${c.card.map(d=>{const opts=d.opts||Object.fromEntries(Object.entries(c.suspects).map(([k,p])=>[k,p.name]));
+  return `<div class="field ${d.wide?"wide":""}"><label id="lb-${d.f}">${d.label}</label><div class="opts" role="group" aria-labelledby="lb-${d.f}">
+${Object.entries(opts).map(([k,v])=>`<button class="opt" data-card="${d.f}" data-val="${k}" aria-pressed="${sel[d.f]===k}">${v}</button>`).join("")}
+</div>${st.cardFb&&st.cardFb[d.f]?`<div class="explain bad">${st.cardFb[d.f]}</div>`:""}</div>`;}).join("")}
 </div>
 <div class="row" style="margin-top:16px"><button class="btn alt" data-conclude>Concluir caso</button></div>
-${S.cardFb&&S.cardFb.msg?`<div class="fb bad">${S.cardFb.msg}</div>`:""}
+${st.cardFb&&st.cardFb.msg?`<div class="fb bad">${st.cardFb.msg}</div>`:""}
 </div>`;}
-function conclude(){
-  const C=S.card;const fb={};let wrong=0;
-  for(const [f,d] of Object.entries(CARD)){
-    if(!C[f]){fb[f]="Escolha uma opção.";wrong++;continue;}
-    if(!d.ok.includes(C[f])){wrong++;fb[f]=f==="logic"?CARD_WHY.logic[C[f]]:CARD_WHY[f];}
-  }
-  if(!wrong){S.cardFb={solved:true};return;}
-  fb.msg=`${wrong===1?"Um campo precisa":wrong+" campos precisam"} de revisão. Você pode mudar e tentar de novo quantas vezes quiser.`;
-  S.cardFb=fb;
+function conclude(){const c=C(),st=cs(),fb={};let wrong=0;
+  c.card.forEach(d=>{const v=st.card[d.f];
+    if(!v){fb[d.f]="Escolha uma opção.";wrong++;return;}
+    if(!d.ok.includes(v)){wrong++;fb[d.f]=typeof d.why==="string"?d.why:(d.why[v]||"Pense de novo.");}});
+  if(!wrong){st.cardFb={solved:true};if(!S.solved.includes(c.id))S.solved.push(c.id);save();return;}
+  fb.msg=`${wrong===1?"Um campo precisa":wrong+" campos precisam"} de revisão. Pode mudar e tentar de novo quantas vezes quiser.`;
+  st.cardFb=fb;
 }
 
 const VIEWS={central:vCentral,explorar:vExplorar,laboratorio:vLab,interrogatorio:vInter,deducao:vDed,provas:vProvas};
-const AFTER={};
 
 /* ---------- Eventos ---------- */
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
-  const d=t.dataset;
+  const d=t.dataset,st=cs();
   if(d.go){go(d.go);return;}
-  if(d.room){S.selRoom=d.room;render();return;}
-  if(d.search){if(!has(d.search))S.found.push(d.search);render();return;}
-  if(d.toggle){S[d.toggle]=!S[d.toggle];S.camFb=null;render();return;}
-  if("runCam" in d){
-    if(S.cable&&S.battery){S.camFb={ok:true,msg:"Câmera ligada! As duas condições são verdadeiras, então o E resulta em verdadeiro. As imagens foram para o inventário."};if(!has("informatica"))S.found.push("informatica");}
-    else{const f=[!S.cable&&"cabo conectado",!S.battery&&"bateria carregada"].filter(Boolean);
-      S.camFb={ok:false,msg:`A câmera não ligou. Com E, as duas partes precisam ser verdadeiras, e ainda está falso: ${f.join(" e ")}.`};}
-    render();return;}
-  if(d.slot){const L=S.lab;if(L[d.slot]&&S.labSel===d.slot){L[d.slot]=null;S.labSel=null;S.labRun=false;}else S.labSel=d.slot;render();return;}
-  if(d.chip){placeChip(d.kind,d.chip,S.labSel);return;}
-  if("labRun" in d){S.labRun=true;render();return;}
-  if("labClear" in d){S.lab={c1:null,op:null,c2:null,then:null,else:null};S.labRun=false;S.labSel=null;render();return;}
-  if(d.mark){S.marks[d.mark]=d.val;render();return;}
-  if("check" in d){S.checked=true;render();return;}
-  if("dedRun" in d){S.dedRun=true;render();return;}
-  if(d.card){S.card[d.card]=d.val;if(S.cardFb)S.cardFb=null;render();return;}
+  if(d.case){const i=CASES.findIndex(x=>x.id===d.case);if(!isOpen(i))return;S.cur=d.case;save();render();return;}
+  if(d.caseGo){S.cur=d.caseGo;save();go("central");return;}
+  if("teacher" in d){S.unlockAll=!S.unlockAll;save();render();return;}
+  if(d.room){st.sel=d.room;render();return;}
+  if(d.search){if(!has(d.search))st.found.push(d.search);render();return;}
+  if(d.toggle){const r=C().rooms.find(x=>x.puzzle);const cd=r.puzzle.conds.find(x=>x.k===d.toggle);
+    if(cd.locked){st.puzFb={ok:false,msg:cd.locked};render();return;}
+    st.tog[d.toggle]=!st.tog[d.toggle];st.puzFb=null;render();return;}
+  if(d.runPuz){runPuzzle(C().rooms.find(x=>x.k===d.runPuz));render();return;}
+  if(d.slot){const L=st.lab;if(L[d.slot]&&st.labSel===d.slot){L[d.slot]=null;st.labSel=null;st.labRun=false;}else st.labSel=d.slot;render();return;}
+  if(d.chip){placeChip(d.kind,d.chip,st.labSel);return;}
+  if("labRun" in d){st.labRun=true;render();return;}
+  if("labClear" in d){st.lab={};st.labRun=false;st.labSel=null;render();return;}
+  if(d.mark){st.marks[d.mark]=d.val;render();return;}
+  if("check" in d){st.checked=true;render();return;}
+  if("dedRun" in d){st.dedRun=true;render();return;}
+  if(d.card){st.card[d.card]=d.val;if(st.cardFb)st.cardFb=null;render();return;}
   if("conclude" in d){conclude();render();return;}
-  if("reset" in d){S={found:[],selRoom:"corredor",cable:false,battery:false,camFb:null,lab:{c1:null,op:null,c2:null,then:null,else:null},labRun:false,labSel:null,marks:{},checked:false,dedRun:false,card:{},cardFb:null};go("central");}
+  if("reset" in d){delete S.cs[C().id];go("central");}
 });
-/* arrastar e soltar */
 document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest("[data-chip]");if(!c)return;e.dataTransfer.setData("text/plain",c.dataset.kind+"|"+c.dataset.chip);});
 document.addEventListener("dragover",e=>{const s=e.target.closest&&e.target.closest("[data-slot]");if(s){e.preventDefault();s.classList.add("over");}});
 document.addEventListener("dragleave",e=>{const s=e.target.closest&&e.target.closest("[data-slot]");if(s)s.classList.remove("over");});
-document.addEventListener("drop",e=>{const s=e.target.closest&&e.target.closest("[data-slot]");if(!s)return;e.preventDefault();
+document.addEventListener("drop",e=>{const s=e.target.closest&&e.target.closest("[data-slot]");if(!s)return;e.preventDefault();s.classList.remove("over");
   const [kind,val]=e.dataTransfer.getData("text/plain").split("|");
-  if(kind!==s.dataset.kind){s.classList.remove("over");return;}
   placeChip(kind,val,s.dataset.slot);});
 
 window.addEventListener("hashchange",render);
