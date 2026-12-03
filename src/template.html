@@ -196,6 +196,22 @@ h2.t{font-family:var(--title);font-weight:400;color:var(--navy);font-size:1.6rem
 .found-anim{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 
+.lfichas{display:flex;flex-direction:column;gap:8px}
+.lficha{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;border:2px solid #eadcc0;padding:6px 10px 6px 6px;font-size:.9rem;font-weight:800}
+.lficha .ph{width:52px;flex:0 0 auto;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:linear-gradient(#cfe2f3,#f5e7c8)}
+.lficha .ph img,.lficha .ph svg{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.lficha b{display:block;font-family:var(--title);font-weight:400;font-size:1.1rem;color:var(--navy)}
+.lficha div div{margin-top:2px}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.keyb{flex:1 1 40%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border:3px solid var(--kc);border-radius:14px;background:#fff;font-weight:900;font-size:1rem;color:var(--kc);box-shadow:0 4px 0 var(--kc)}
+.keyb[aria-pressed="true"]{background:var(--kc);color:#fff}
+.keyb[aria-pressed="true"] svg *{stroke:#fff}
+.dpick{display:flex;gap:4px;margin-top:5px}
+.dpick button{flex:1;border:2px solid #c9b48c;background:#fff;border-radius:8px;font-size:.68rem;font-weight:900;padding:4px 2px;line-height:1.05}
+.dpick button[aria-pressed="true"].out{background:var(--bad);border-color:var(--bad);color:#fff}
+.dpick button[aria-pressed="true"].keep{background:var(--ok);border-color:var(--ok);color:#fff}
+.dcard.wrong{outline:4px solid var(--coral)}
+.dwhy{font-size:.72rem;color:var(--bad);margin-top:4px;font-weight:900}
 /* ---------- Blocos de lógica ---------- */
 .lab{background:var(--paper);border-radius:18px;padding:14px 12px;box-shadow:0 4px 0 var(--paper-line)}
 .lab-title{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--title);font-weight:400;color:var(--navy);font-size:1.55rem;text-transform:uppercase;margin-bottom:10px}
@@ -462,7 +478,7 @@ if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
 const C=()=>CASES.find(c=>c.id===S.cur)||CASES[0];
 const caseIdx=()=>CASES.indexOf(C());
 function cs(){const id=C().id;
-  if(!S.cs[id])S.cs[id]={found:[],tog:{},puzFb:null,lab:{},labRun:false,labSel:null,marks:{},checked:false,who:Object.keys(C().suspects)[0],dedRun:false,card:{},cardFb:null,justFound:null};
+  if(!S.cs[id])S.cs[id]={found:[],tog:{},puzFb:null,lab:{},labRun:false,labSel:null,lockPick:{},lockWhy:{},dchoice:{},marks:{},checked:false,who:Object.keys(C().suspects)[0],dedRun:false,card:{},cardFb:null,justFound:null};
   return S.cs[id];}
 const has=k=>cs().found.includes(k);
 const isOpen=i=>i===0||S.unlockAll||S.solved.includes(CASES[i-1].id);
@@ -549,10 +565,10 @@ function sheetHowto(){return `<div class="sheet-h"><h3><small>Detetives em Açã
 /* ===================== 02 Exploração ===================== */
 function vExplorar(){const c=C(),st=cs(),puz=c.rooms.find(r=>r.puzzle);const n=c.rooms.length;
   return bar()+`<div class="pad">
-<div class="paper objective" style="margin-top:10px"><img src="img/ic-lupa.png" alt=""><div class="txt"><small>Objetivo · caso ${c.n}</small><strong>Encontre as pistas e ${puz.puzzle.title.toLowerCase()}</strong></div><img src="img/camera.png" alt=""></div>
+<div class="paper objective" style="margin-top:10px"><img src="img/ic-lupa.png" alt=""><div class="txt"><small>Objetivo · caso ${c.n}</small><strong>Abra os cadeados de lógica e encontre as pistas</strong></div><img src="img/camera.png" alt=""></div>
 <div class="map">${c.rooms.map((r,j)=>{const deco=DECO[r.k];
   return `<button class="room ${n%2&&j===2?"wide":""}" style="--floor:${FLOOR[r.k]||"#d6a46c"}" data-room="${r.k}" aria-label="${r.name}${has(r.k)?", pista encontrada":""}">
-  ${MAPPIN}${deco?`<img class="deco" src="img/${deco}.png" alt="">`:""}${r.puzzle&&!has(r.k)?'<span class="chal">Desafio</span>':""}
+  ${MAPPIN}${deco?`<img class="deco" src="img/${deco}.png" alt="">`:""}${!has(r.k)?'<span class="chal">'+(r.puzzle?"Desafio":"Cadeado")+'</span>':""}
   ${has(r.k)?`<span class="st" style="background:var(--ok)">${I.check}</span>`:""}<span class="lbl">${r.name}</span></button>`;}).join("")}</div>
 <div class="tray"><span class="tlabel">Inventário de pistas · ${st.found.length}/${n}</span>
 <div class="items">${c.rooms.map(r=>has(r.k)?`<button class="item" data-clue="${r.k}"><img src="img/${clueImg(r.clue)}.png" alt="">${r.clue.title}</button>`:`<div class="item empty"><span class="q">?</span>Não achada</div>`).join("")}</div></div>
@@ -562,10 +578,10 @@ function sheetRoom(k){const r=C().rooms.find(x=>x.k===k),st=cs();
   let body;
   if(r.puzzle&&!has(k))body=puzzleUI(r);
   else if(has(k))body=`<div class="paper clue-big ${st.justFound===k?"found-anim":""}"><img src="img/${clueImg(r.clue)}.png" alt=""><div><b style="font-size:1.15rem;color:var(--navy)">${r.clue.title}</b><p>${r.clue.text}</p></div></div>
-    ${r.puzzle&&st.puzFb?`<div class="fb ok" style="margin-top:12px">${I.checkG}<span>${st.puzFb.msg}</span></div>`:""}
+    ${r.puzzle&&st.puzFb?`<div class="fb ok" style="margin-top:12px">${I.checkG}<span>${st.puzFb.msg}</span></div>`:""}${st.lockWhy[k]?`<div class="fb ok" style="margin-top:12px">${I.checkG}<span>O cadeado abriu! ${st.lockWhy[k]}</span></div>`:""}
     <button class="btn sm" data-close style="margin-top:16px">Guardar no inventário</button>`;
-  else body=`<p style="margin:0 0 14px;font-size:1.05rem">${r.hint}. Será que tem alguma pista aqui?</p><button class="btn" data-search="${k}"><img src="img/ic-lupa.png" alt="" style="height:36px">Procurar</button>`;
-  return `<div class="sheet-h"><h3><small>${r.puzzle&&!has(k)?"Desafio de lógica":"Lugar"}</small>${r.name}</h3><button class="x" data-close aria-label="Fechar">${I.x}</button></div>${body}`;
+  else body=`<p style="margin:0 0 12px;font-size:1.05rem">${r.hint}.</p>`+lockUI(k);
+  return `<div class="sheet-h"><h3><small>${has(k)?"Pista encontrada":r.puzzle?"Desafio de lógica":"Cadeado de lógica"}</small>${r.name}</h3><button class="x" data-close aria-label="Fechar">${I.x}</button></div>${body}`;
 }
 function puzzleUI(r){const P=r.puzzle,st=cs(),v=c=>!!st.tog[c.k];
   const row=(kw,cls,content,img,ind)=>`<div class="lrow ${ind?"ind":""}"><span class="kw ${cls}">${kw}</span><span class="slot filled ${cls==="entao"||cls==="senao"?"act":"cond"}" style="border-style:solid">${content}</span>${img?`<span class="icon"><img src="img/${img}.png" alt=""></span>`:""}</div>`;
@@ -602,6 +618,41 @@ function runPuzzle(r){const P=r.puzzle,st=cs(),v=c=>!!st.tog[c.k];let ok=false,m
   if(ok){msg+=" Você achou uma pista!";if(!has(r.k)){st.found.push(r.k);st.justFound=r.k;}}
   st.puzFb={ok,msg};
 }
+
+/* ===================== Cadeados de lógica (um em cada lugar sem desafio) ===================== */
+/* Cada fase usa os operadores que a criança já aprendeu até ali. */
+const LOCK_KINDS=[["se"],["senao","se"],["e","senao"],["ou","e"],["senaose","ou"],["e","ou","senaose"]];
+const KEYS={azul:["Chave azul","#2f6db5"],amarela:["Chave amarela","#d9a21c"],vermelha:["Chave vermelha","#c2452b"],nada:["Nada acontece","#7d7d7d"]};
+const KEYSVG=col=>`<svg viewBox="0 0 40 20" width="40" height="20" aria-hidden="true"><circle cx="9" cy="10" r="7" fill="none" stroke="${col}" stroke-width="4"/><path d="M16 10h21M30 10v6M35 10v5" stroke="${col}" stroke-width="4" stroke-linecap="round"/></svg>`;
+function lockFor(k){const c=C(),idx=caseIdx(),ks=Object.keys(c.suspects),F=c.ficha.map(f=>f.k);
+  const free=c.rooms.filter(r=>!r.puzzle),m=free.findIndex(r=>r.k===k);
+  const kinds=LOCK_KINDS[idx]||LOCK_KINDS[5],kind=kinds[m%kinds.length];
+  const s=ks[m%ks.length],s2=ks[(m+1)%ks.length],a=F[m%F.length],b=F[(m+1)%F.length];
+  const nm=x=>c.suspects[x].name,ph=(x,cd)=>`${nm(x)} ${c.conds[cd]}`;
+  const fact=(x,cd)=>{const v=attr(x,cd);return `${ph(x,cd)}? <b>${v?"Sim":"Não"}</b>, então é <b>${v?"verdadeiro":"falso"}</b>.`;};
+  let lines,opts,ans,why;
+  if(kind==="se"){const v=attr(s,a);lines=[["SE",ph(s,a)],["ENTÃO","use a chave azul"]];opts=["azul","nada"];ans=v?"azul":"nada";
+    why=fact(s,a)+(v?" Como a condição deu verdadeiro, o ENTÃO acontece: chave azul!":" Como a condição deu falso, o ENTÃO não acontece: nada acontece.");}
+  else if(kind==="senao"){const v=attr(s,a);lines=[["SE",ph(s,a)],["ENTÃO","use a chave azul"],["SENÃO","use a chave vermelha"]];opts=["azul","vermelha"];ans=v?"azul":"vermelha";
+    why=fact(s,a)+(v?" Verdadeiro → vale o ENTÃO: chave azul.":" Falso → vale o SENÃO: chave vermelha.");}
+  else if(kind==="e"||kind==="ou"){const OP=kind==="e"?"E":"OU",x=attr(s,a),y=attr(s,b),v=OP==="E"?x&&y:x||y;
+    lines=[["SE",ph(s,a)],[OP,`${nm(s)} ${c.conds[b]}`],["ENTÃO","use a chave azul"],["SENÃO","use a chave vermelha"]];opts=["azul","vermelha"];ans=v?"azul":"vermelha";
+    why=fact(s,a)+" "+fact(s,b)+" "+(OP==="E"?(v?"Com E, as duas são verdadeiras → ENTÃO: chave azul.":"Com E, as duas precisam ser verdadeiras. Uma deu falso → SENÃO: chave vermelha."):(v?"Com OU, basta uma verdadeira → ENTÃO: chave azul.":"Com OU, pelo menos uma precisava ser verdadeira. As duas deram falso → SENÃO: chave vermelha."));}
+  else{const x=attr(s,a),y=attr(s2,b);
+    lines=[["SE",ph(s,a)],["ENTÃO","use a chave azul"],["SENÃO SE",ph(s2,b)],["ENTÃO","use a chave amarela"],["SENÃO","use a chave vermelha"]];opts=["azul","amarela","vermelha"];ans=x?"azul":y?"amarela":"vermelha";
+    why=fact(s,a)+(x?" Verdadeiro → chave azul, e o resto nem é testado.":" Falso → o computador testa o SENÃO SE. "+fact(s2,b)+(y?" Verdadeiro → chave amarela.":" Também falso → SENÃO: chave vermelha."));}
+  const who=kind==="senaose"&&s2!==s?[s,s2]:[s];
+  return {lines,opts,ans,why,who};}
+function lockUI(k){const c=C(),L=lockFor(k),st=cs(),pick=st.lockPick[k];
+  const cls={SE:"se",ENTÃO:"entao",SENÃO:"senao","SENÃO SE":"senaose",E:"e",OU:"ou"};
+  return `<p style="margin:0 0 10px">Este lugar está trancado com um <b>cadeado de lógica</b>. Leia a ficha, siga a regra e escolha a chave certa!</p>
+<div class="lfichas">${L.who.map(x=>`<div class="lficha"><span class="ph">${face(x,c.suspects[x].name)}</span><div><b>${c.suspects[x].name}</b>${c.ficha.map(f=>`<div>${f.label}: <span class="chip ${c.suspects[x].attrs[f.k]?"v":"f"}">${c.suspects[x].attrs[f.k]?"Sim":"Não"}</span></div>`).join("")}</div></div>`).join("")}</div>
+<div class="lines" style="margin-top:12px">${L.lines.map(([kw,t])=>`<div class="lrow ${kw==="ENTÃO"?"ind":""}"><span class="kw ${cls[kw]}">${kw}</span><span class="slot filled ${kw==="ENTÃO"||kw==="SENÃO"?"act":"cond"}">${t}</span></div>`).join("")}</div>
+<p style="margin:14px 0 8px;font-weight:900;color:var(--navy)">Qual chave abre o cadeado?</p>
+<div class="keys">${L.opts.map(o=>`<button class="keyb" data-lock="${k}" data-val="${o}" aria-pressed="${pick===o}" style="--kc:${KEYS[o][1]}">${o==="nada"?"":KEYSVG(KEYS[o][1])}${KEYS[o][0]}</button>`).join("")}</div>
+${pick&&pick!==L.ans?`<div class="fb bad" style="margin-top:12px">${I.xR}<span>Essa chave não abriu. Leia a regra de novo, passo a passo, olhando a ficha. Tente outra chave!</span></div>`:""}`;}
+function tryLock(k,val){const st=cs(),L=lockFor(k);st.lockPick[k]=val;
+  if(val===L.ans&&!has(k)){st.found.push(k);st.justFound=k;st.lockWhy[k]=L.why;}}
 
 /* ===================== 03 Laboratório ===================== */
 function vLab(){const c=C(),st=cs(),L=st.lab,lay=c.lab.layout;
@@ -683,22 +734,34 @@ ${cont("deducao")}</div>`;}
 
 /* ===================== 05 Dedução ===================== */
 function vDed(){const c=C(),st=cs(),D=c.ded,ks=Object.keys(c.suspects);
-  const rows=ks.map(k=>{const r=D.rows[k],known=r.need.every(has);return {k,r,known,col:D.colAttr?attr(k,D.colAttr):c.lab.expect[k]==="inv",out:st.dedRun&&known&&r.out};});
+  const rows=ks.map(k=>{const r=D.rows[k],known=r.need.every(has),ch=st.dchoice[k],right=r.out?"out":"keep";
+    return {k,r,known,ch,right,ok:ch===right,col:D.colAttr?attr(k,D.colAttr):c.lab.expect[k]==="inv"};});
   const rule=D.rule.map(([kw,t])=>{const cls=kw==="ENTÃO"?"entao":kw==="SENÃO"?"senao":kw==="E"||kw==="OU"?"op":"se";return `<span class="k ${cls}">${kw}</span> ${t}`;}).join("<br>");
-  const n=ks.length;
+  const n=ks.length,run=st.dedRun,missing=rows.filter(x=>!x.known),unpicked=rows.filter(x=>x.known&&!x.ch),wrong=rows.filter(x=>x.known&&x.ch&&!x.ok);
+  const allOk=!missing.length&&!unpicked.length&&!wrong.length;
+  let fb="";
+  if(run){
+    if(missing.length)fb=`<div class="fb info" style="margin-top:12px">${I.infoB}<span>Faltam pistas para decidir sobre ${missing.map(x=>c.suspects[x.k].name).join(", ")}. Volte à exploração e abra mais cadeados.</span></div>`;
+    else if(unpicked.length)fb=`<div class="fb info" style="margin-top:12px">${I.infoB}<span>Aplique a regra em todo mundo: falta escolher para ${unpicked.map(x=>c.suspects[x.k].name).join(", ")}.</span></div>`;
+    else if(wrong.length)fb=`<div class="fb bad" style="margin-top:12px">${I.xR}<span>${wrong.length===1?"Uma escolha não segue":"Algumas escolhas não seguem"} a regra. Veja o cartão marcado em laranja e leia a regra de novo.</span></div>`;
+    else fb=`<div class="fb ok" style="margin-top:12px">${I.checkG}<span>Você aplicou a regra certinho! Só uma hipótese continua aberta: ${c.suspects[D.culprit].name}. Agora monte o cartão de provas!</span></div>`;}
   return bar()+`<div class="pad">
 <div class="paper casehead" style="margin-top:10px"><img src="img/pasta.png" alt=""><div class="t"><b>${c.sub}</b><small>${c.story}</small></div><div class="num"><small>caso</small>${caseIdx()+1}/6</div></div>
 <div class="cork"><div class="ribbon">Quadro de dedução</div>
 <div class="rule"><span class="pin" style="--pc:#2f6db5"></span>${rule}</div>
-<div class="board">
+<p style="margin:12px 4px 0;color:#fff;font-weight:900;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.4)">Você é o computador! Aplique a regra em cada suspeito:</p>
+<div class="board" style="margin-top:14px">
 <svg class="strings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g stroke="#c2452b" stroke-width=".6" fill="none" opacity=".8"><path d="M25 25 L75 75"/><path d="M75 25 L25 75"/>${n>2?'<path d="M25 25 L75 25"/>':""}</g></svg>
-${rows.map((x,j)=>{const p=c.suspects[x.k];
-  const stamp=!st.dedRun?`<span class="stamp unk">${x.col?"combina":"não combina"}</span>`:!x.known?'<span class="stamp unk">falta pista</span>':x.r.out?`<span class="stamp out">${I.xR.replace('viewBox','width="12" height="12" viewBox')} eliminado</span>`:`<span class="stamp keep">continua</span>`;
-  return `<div class="dcard ${x.out?"out":""}" style="--r:${rot(j+1)}"><span class="pin" style="--pc:${["#d9483b","#2f6db5","#5aa04a","#f5c242"][j%4]}"></span><span class="ph">${face(x.k,p.name)}</span><div class="tx"><b>${p.name}</b>${stamp}<div>${!x.known?"Falta pista para decidir.":x.r.txt}</div></div></div>`;}).join("")}
+${rows.map((x,j)=>{const p=c.suspects[x.k],showWrong=run&&x.known&&x.ch&&!x.ok;
+  const stamp=!x.known?'<span class="stamp unk">falta pista</span>':run&&allOk?(x.r.out?'<span class="stamp out">descartado</span>':'<span class="stamp keep">continua</span>'):`<span class="stamp unk">${x.col?"combina":"não combina"}</span>`;
+  const why=x.r.out?`“${x.r.txt}” confirma a regra (verdadeiro), então descartamos ${p.name}.`:`“${x.r.txt}” não confirma a regra (falso), então ${p.name} continua.`;
+  return `<div class="dcard ${run&&allOk&&x.r.out?"out":""} ${showWrong?"wrong":""}" style="--r:${rot(j+1)}"><span class="pin" style="--pc:${["#d9483b","#2f6db5","#5aa04a","#f5c242"][j%4]}"></span><span class="ph">${face(x.k,p.name)}</span><div class="tx"><b>${p.name}</b>${stamp}<div>${x.known?"Pista: "+x.r.txt:"Abra mais cadeados para achar a pista."}</div>
+  ${x.known&&!(run&&allOk)?`<div class="dpick"><button class="out" data-dchoice="${x.k}" data-val="out" aria-pressed="${x.ch==="out"}">Descartar</button><button class="keep" data-dchoice="${x.k}" data-val="keep" aria-pressed="${x.ch==="keep"}">Continua</button></div>`:""}
+  ${showWrong?`<div class="dwhy">${why}</div>`:""}</div></div>`;}).join("")}
 </div></div>
 <div class="warn"><span class="bang">!</span><div><b>Combinar com a pista não é ser culpado:</b><span>busque mais provas</span></div></div>
-<button class="btn navy" data-ded-run style="margin-top:16px">Testar regra</button>
-${st.dedRun?(rows.some(x=>!x.known)?`<div class="fb info" style="margin-top:12px">${I.infoB}<span>Faltam pistas para decidir sobre ${rows.filter(x=>!x.known).map(x=>c.suspects[x.k].name).join(", ")}. Volte à exploração e procure mais.</span></div>`:`<div class="fb ok" style="margin-top:12px">${I.checkG}<span>Só uma hipótese continua aberta: ${c.suspects[D.culprit].name}. Agora monte o cartão de provas!</span></div>`):""}
+<button class="btn navy" data-ded-run style="margin-top:16px">Conferir minhas escolhas</button>
+${fb}
 ${cont("provas")}</div>`;}
 
 /* ===================== 06 Cartão de provas ===================== */
@@ -760,6 +823,7 @@ document.addEventListener("click",e=>{
   if("close" in d){S.sheet=null;st.justFound=null;renderSheet();render();return;}
   if(d.room){S.sheet={type:"room",k:d.room};st.justFound=null;renderSheet();return;}
   if(d.clue){S.sheet={type:"clue",k:d.clue};renderSheet();return;}
+  if(d.lock){tryLock(d.lock,d.val);render();return;}
   if(d.search){if(!has(d.search)){st.found.push(d.search);st.justFound=d.search;}render();return;}
   if(d.toggle){const r=C().rooms.find(x=>x.puzzle),cd=r.puzzle.conds.find(x=>x.k===d.toggle);
     if(cd.locked){st.puzFb={ok:false,msg:cd.locked};renderSheet();return;}
@@ -772,6 +836,7 @@ document.addEventListener("click",e=>{
   if(d.who){st.who=d.who;render();return;}
   if(d.mark){st.marks[d.mark]=d.val;render();return;}
   if("check" in d){st.checked=true;render();return;}
+  if(d.dchoice){st.dchoice[d.dchoice]=d.val;render();return;}
   if("dedRun" in d){st.dedRun=true;render();return;}
   if(d.card){st.card[d.card]=d.val;if(st.cardFb)st.cardFb=null;render();return;}
   if("conclude" in d){conclude();render();return;}
