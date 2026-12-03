@@ -125,7 +125,7 @@ h2.t{font-family:var(--title);font-weight:400;color:var(--navy);font-size:1.6rem
 .prog .track span.on{background:linear-gradient(#ffd866,#e9aa1f);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
 .progtxt{text-align:center;color:#cfe0f3;font-weight:900;font-size:.9rem;margin-bottom:14px}
 .progtxt b{color:var(--yellow)}
-.ficha{position:relative;background:var(--paper);border-radius:6px 6px 14px 14px;padding:22px 14px 14px;box-shadow:0 5px 0 #c9ad73,0 10px 20px rgba(0,0,0,.3);background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(47,109,181,.1) 27px 28px)}
+.ficha{position:relative;margin-top:18px;background:var(--paper);border-radius:6px 6px 14px 14px;padding:22px 14px 14px;box-shadow:0 5px 0 #c9ad73,0 10px 20px rgba(0,0,0,.3);background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(47,109,181,.1) 27px 28px)}
 .ficha .clipimg{position:absolute;top:-22px;left:10px;width:64px;transform:rotate(-6deg)}
 .ficha .stamp{position:absolute;top:10px;right:10px;border:3px solid var(--fcol,#2e8a4a);color:var(--fcol,#2e8a4a);font-family:var(--title);font-weight:400;text-transform:uppercase;font-size:.85rem;line-height:1;padding:3px 7px;border-radius:5px;transform:rotate(7deg)}
 .ficha .fase{margin-left:62px;color:var(--coral);font-weight:900;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase}
@@ -146,13 +146,13 @@ h2.t{font-family:var(--title);font-weight:400;color:var(--navy);font-size:1.6rem
 .playrow .side.conf::after{content:"Confidencial";position:absolute;left:4%;bottom:30%;transform:rotate(-14deg);border:2px solid #c2452b;color:#c2452b;font-family:var(--title);font-weight:400;font-size:.62rem;text-transform:uppercase;padding:1px 4px;border-radius:3px;background:rgba(255,255,255,.35)}
 .playrow .side.tr{transform:rotate(6deg)}
 .playrow .btn{flex:1;font-size:2rem;min-height:72px}
-.howto{margin-top:20px;background:var(--navy2);border-radius:16px;padding:12px 10px;box-shadow:0 4px 0 var(--navy-d)}
+.howto{margin-top:4px;background:var(--navy2);border-radius:16px;padding:12px 10px;box-shadow:0 4px 0 var(--navy-d)}
 .howto h4{margin:0 0 8px;text-align:center;color:#fff;font-family:var(--title);font-weight:400;font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em}
 .howto ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .howto li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:10px;padding:5px 8px;color:#e6eef8;font-size:.88rem;line-height:1.2}
 .howto li b{color:var(--yellow)}
 .howto li .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--navy-d);display:grid;place-items:center;font-family:var(--title);font-weight:400}
-.teacher{margin:16px 0 0;text-align:center;font-size:.85rem;color:#b9cbe2}
+.teacher{margin:14px 0 0;text-align:center;font-size:.85rem;color:#b9cbe2}
 .teacher button{background:none;border:none;color:var(--yellow);text-decoration:underline;font-weight:900;padding:4px}
 /* ---------- Exploração ---------- */
 .objective{display:flex;align-items:center;gap:10px;text-align:center}
@@ -736,6 +736,19 @@ function vCentral(){const c=C(),i=caseIdx(),st=cs(),ks=Object.keys(c.suspects),d
 </div>
 <div class="prog" aria-hidden="true"><img src="img/badge-lupa.png" alt=""><span class="track">${CASES.map(p=>`<span class="${S.solved.includes(p.id)?"on":""}"></span>`).join("")}</span><img src="img/badge-bandeira.png" alt=""></div>
 <p class="progtxt"><b>${S.solved.length} de 6</b> casos resolvidos${S.solved.length<6?" · resolva um caso para abrir o próximo":" · parabéns, detetive!"}</p>
+<div class="playrow">
+ <div class="side conf"><img src="img/pasta-clip.png" alt=""></div>
+ <button class="btn" data-go="explorar">${dn?"De novo":st.found.length?"Continuar":"Jogar"}</button>
+ <div class="side tr"><img src="img/foto-trofeu.png" alt=""></div>
+</div>
+<p class="teacher"><button data-howto>Como jogar?</button> · Professor ou responsável? <button data-teacher>${S.unlockAll?"Voltar a bloquear as fases":"Liberar todas as fases"}</button></p>
+</div>`;}
+
+function sheetCase(){const c=C(),st=cs(),ks=Object.keys(c.suspects),dn=S.solved.includes(c.id),open=isOpen(caseIdx());
+  const status=dn?["Resolvido","#2e8a4a"]:st.found.length?["Em andamento","#c9961d"]:["Novo caso","#2f6db5"];
+  if(!open)return `<div class="sheet-h"><h3><small>Fase ${c.n} · ${c.concept}</small>${c.title}</h3><button class="x" data-close aria-label="Fechar">${I.x}</button></div>
+<div class="fb info">${I.infoB}<span>Esta fase ainda está trancada. Resolva a fase ${CASES[caseIdx()-1].n} para abrir!</span></div>`;
+  return `<div style="text-align:right;margin:-4px -4px 12px"><button class="x" data-close aria-label="Fechar" style="margin-left:auto">${I.x}</button></div>
 <div class="ficha">
  <img class="clipimg" src="img/pasta-clip.png" alt="">
  <span class="stamp" style="--fcol:${status[1]}">${status[0]}</span>
@@ -750,20 +763,14 @@ function vCentral(){const c=C(),i=caseIdx(),st=cs(),ks=Object.keys(c.suspects),d
  <div class="lbl2">Suspeitos:</div>
  <div class="suspects">${ks.map(k=>`<div class="s"><span>${face(k,c.suspects[k].name)}</span>${c.suspects[k].name}</div>`).join("")}</div>
 </div>
-<div class="playrow">
- <div class="side conf"><img src="img/pasta-clip.png" alt=""></div>
- <button class="btn" data-go="explorar">${dn?"De novo":st.found.length?"Continuar":"Jogar"}</button>
- <div class="side tr"><img src="img/foto-trofeu.png" alt=""></div>
-</div>
-<div class="howto"><h4>Como jogar</h4><ol>
+<button class="btn" data-go="explorar" style="margin-top:16px;font-size:1.8rem">${dn?"Jogar de novo":st.found.length?"Continuar":"Jogar"}</button>`;}
+function sheetHowto(){return `<div class="sheet-h"><h3><small>Detetives em Ação</small>Como jogar</h3><button class="x" data-close aria-label="Fechar">${I.x}</button></div><div class="howto"><h4>Como jogar</h4><ol>
  <li><span class="n">1</span><span><b>Explore</b> o mapa da escola e encontre as pistas.</span></li>
  <li><span class="n">2</span><span><b>Monte a regra</b> no laboratório com os blocos de lógica.</span></li>
  <li><span class="n">3</span><span><b>Interrogue</b> os suspeitos: verdadeiro, falso ou ainda não sabemos?</span></li>
  <li><span class="n">4</span><span><b>Deduza</b> no quadro quem pode ser descartado.</span></li>
  <li><span class="n">5</span><span><b>Monte o cartão de provas</b> e resolva o caso!</span></li>
-</ol></div>
-<p class="teacher">Professor ou responsável? <button data-teacher>${S.unlockAll?"Voltar a bloquear as fases":"Liberar todas as fases"}</button></p>
-</div>`;}
+</ol></div>`;}
 
 /* ===================== 02 Exploração ===================== */
 function vExplorar(){const c=C(),st=cs(),puz=c.rooms.find(r=>r.puzzle);const n=c.rooms.length;
@@ -958,6 +965,8 @@ function renderSheet(){const el=$("#sheet");const sh=S.sheet;
   if(!sh){el.innerHTML="";return;}
   let inner="";
   if(sh.type==="room")inner=sheetRoom(sh.k);
+  if(sh.type==="case")inner=sheetCase();
+  if(sh.type==="howto")inner=sheetHowto();
   if(sh.type==="clue"){const r=C().rooms.find(x=>x.k===sh.k);inner=`<div class="sheet-h"><h3><small>Pista · ${r.name}</small>${r.clue.title}</h3><button class="x" data-close aria-label="Fechar">${I.x}</button></div><div class="paper clue-big"><img src="img/${clueImg(r.clue)}.png" alt=""><p>${r.clue.text}</p></div>`;}
   el.innerHTML=`<div class="sheet-bg" data-bg><div class="sheet" role="dialog" aria-modal="true">${inner}</div></div>`;
 }
@@ -970,7 +979,8 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   const d=t.dataset,st=cs();
   if(d.go){go(d.go);return;}
-  if(d.case){const i=CASES.findIndex(x=>x.id===d.case);if(!isOpen(i))return;S.cur=d.case;save();render();return;}
+  if(d.case){const i=CASES.findIndex(x=>x.id===d.case);if(isOpen(i)){S.cur=d.case;save();render();S.sheet={type:"case"};renderSheet();}else{const prev=S.cur;S.cur=d.case;S.sheet={type:"case"};renderSheet();S.cur=prev;}return;}
+  if("howto" in d){S.sheet={type:"howto"};renderSheet();return;}
   if(d.caseGo){S.cur=d.caseGo;save();go("central");return;}
   if("teacher" in d){S.unlockAll=!S.unlockAll;save();render();return;}
   if("close" in d){S.sheet=null;st.justFound=null;renderSheet();render();return;}
