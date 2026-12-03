@@ -79,35 +79,81 @@ h2.t{font-family:var(--title);font-weight:400;color:var(--navy);font-size:1.6rem
 .chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:900;white-space:nowrap;border:2px solid currentColor}
 .chip.v{color:var(--ok);background:var(--ok-bg)} .chip.f{color:var(--bad);background:var(--bad-bg)} .chip.u{color:var(--unk);background:var(--unk-bg)}
 
-/* ---------- Central ---------- */
-.hero{position:relative;background:var(--navy);padding:calc(14px + env(safe-area-inset-top,0px)) 14px 22px;border-bottom:5px solid var(--navy-d);display:flex;align-items:center;gap:6px;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto -20px -30px auto;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.05)}
-.hero img{width:128px;flex:0 0 auto;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
-.hero .logo b{font-size:2.3rem}
-.hero .logo i{font-size:1.6rem}
-.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;padding:6px 2px 4px;
-  background:var(--paper2)}
-.ccard{position:relative;border-radius:10px;background:var(--paper);border:3px solid var(--blue);padding:16px 6px 10px;text-align:center;min-height:150px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 4px 0 rgba(0,0,0,.15);transform:rotate(var(--r,0deg))}
-.ccard:nth-child(even){border-color:var(--coral);--pc:#2f6db5}
-.ccard .ph{font-size:.82rem;color:var(--blue);font-weight:900}
-.ccard b{font-size:.88rem;line-height:1.15;color:var(--ink)}
-.ccard img{height:44px;width:auto;margin-top:auto}
-.ccard.sel{outline:4px solid var(--yellow);outline-offset:3px}
-.ccard.locked{filter:grayscale(.9);opacity:.6}
-.ccard .badge{position:absolute;right:-8px;top:-10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 2px 3px rgba(0,0,0,.3)}
-.ccard .badge svg{width:16px;height:16px}
-.prog{display:flex;align-items:center;gap:8px;background:var(--navy);border-radius:999px;padding:6px 8px;margin:16px 0 14px}
-.prog .ico{width:38px;height:38px;border-radius:50%;background:var(--navy2);display:grid;place-items:center;border:2px solid var(--sky)}
-.prog .ico svg{width:20px;height:20px}
-.prog .track{flex:1;height:14px;border-radius:99px;background:#0f1c31;display:flex;gap:3px;padding:2px}
-.prog .track span{flex:1;border-radius:99px;background:#2a3f60}
-.prog .track span.on{background:var(--yellow)}
-.selcase{display:flex;gap:12px;align-items:flex-start}
-.selcase .k{font-family:var(--title);font-weight:400;font-size:1.3rem;color:var(--navy);line-height:1.05}
-.concept{display:inline-block;background:var(--navy);color:var(--yellow);font-family:var(--title);font-weight:400;border-radius:8px;padding:2px 10px;font-size:1rem;margin:6px 0}
-.teacher{margin:18px 0 0;text-align:center;font-size:.85rem;color:var(--muted)}
-.teacher button{background:none;border:none;color:var(--blue);text-decoration:underline;font-weight:900;padding:4px}
-
+/* ---------- Central (igual à tela 1 do modelo) ---------- */
+.home{background:var(--navy);padding:calc(10px + env(safe-area-inset-top,0px)) 10px 22px;min-height:100vh;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.5px);background-size:14px 14px}
+.mapboard{position:relative;border-radius:22px;padding:8px 10px 18px;border:4px solid #0f1f38;
+  background:
+   radial-gradient(circle 15px at 8% 40%,#7fae5c 0 10px,#5f8f45 11px 14px,transparent 15px),
+   radial-gradient(circle 15px at 93% 30%,#7fae5c 0 10px,#5f8f45 11px 14px,transparent 15px),
+   radial-gradient(circle 15px at 6% 82%,#7fae5c 0 10px,#5f8f45 11px 14px,transparent 15px),
+   radial-gradient(circle 15px at 95% 74%,#7fae5c 0 10px,#5f8f45 11px 14px,transparent 15px),
+   radial-gradient(circle 15px at 50% 97%,#7fae5c 0 10px,#5f8f45 11px 14px,transparent 15px),
+   radial-gradient(ellipse at 30% 60%,rgba(150,110,50,.14),transparent 45%),
+   radial-gradient(ellipse at 75% 20%,rgba(255,255,255,.5),transparent 40%),#efdcb2;
+  box-shadow:inset 0 0 30px rgba(120,80,30,.35),0 6px 0 #0a1628}
+.mapboard>svg.paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top{position:relative;display:flex;align-items:flex-end;min-height:190px}
+.top .mascot{position:relative;z-index:3;width:44%;margin:30px 0 -10px -6px;filter:drop-shadow(0 5px 0 rgba(0,0,0,.2))}
+.top .deco1{position:absolute;left:-6px;top:-4px;width:30%;transform:rotate(-8deg);z-index:1;opacity:.95}
+.top .deco2{position:absolute;right:-4px;top:-4px;width:20%;transform:rotate(8deg);z-index:1}
+.top .school{position:absolute;right:2px;bottom:8px;width:27%;transform:rotate(6deg);z-index:2;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.biglogo{position:absolute;left:30%;right:6%;top:18px;z-index:4;text-align:center;transform:rotate(-3deg)}
+.biglogo .l1{display:flex;align-items:center;justify-content:center}
+.biglogo .l1 img{width:54px;margin-right:-6px;transform:rotate(-8deg);filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.biglogo .l1 b,.biglogo i{font-family:var(--title);font-weight:400;font-style:normal;text-transform:uppercase;line-height:1}
+.biglogo .l1 b{font-size:2.35rem;color:#fff;letter-spacing:.01em;-webkit-text-stroke:2px var(--navy-d);paint-order:stroke fill;text-shadow:0 4px 0 var(--navy-d)}
+.biglogo i{display:inline-block;margin-top:4px;font-size:1.55rem;color:var(--yellow);background:var(--navy);border:3px solid var(--navy-d);border-radius:10px;padding:1px 12px 3px;box-shadow:0 4px 0 var(--navy-d);-webkit-text-stroke:1px var(--navy-d);paint-order:stroke fill}
+.fita{position:relative;z-index:4;display:block;width:76%;max-width:300px;margin:-4px auto 10px;aspect-ratio:197/64;background:url(img/fita-azul.png) center/100% 100% no-repeat;color:#fff;font-family:var(--title);font-weight:400;font-size:1.3rem;text-transform:uppercase;letter-spacing:.03em;display:grid;place-items:center;text-shadow:0 2px 0 var(--navy-d);transform:rotate(-1.5deg)}
+.mappin{position:absolute;z-index:3;width:30px;pointer-events:none}
+.cases{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:0 6px}
+.ccard{position:relative;border:none;background:url(img/quadro-azul.png) center/100% 100% no-repeat;aspect-ratio:139/200;padding:28% 9% 12%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;transform:rotate(var(--r,0deg));filter:drop-shadow(0 4px 3px rgba(60,40,10,.3))}
+.ccard.or{background-image:url(img/quadro-laranja.png)}
+.ccard .ph{font-size:.74rem;color:var(--blue);font-weight:900;line-height:1}
+.ccard.or .ph{color:#c2552f}
+.ccard b{font-size:.82rem;line-height:1.12;color:var(--ink);font-weight:900}
+.ccard .cpt{margin-top:2px;background:var(--navy);color:var(--yellow);font-family:var(--title);font-weight:400;font-size:.72rem;border-radius:6px;padding:1px 6px;line-height:1.2}
+.ccard img{height:34px;width:auto;margin-top:auto}
+.ccard.sel{filter:drop-shadow(0 0 0 var(--yellow)) drop-shadow(0 0 6px var(--yellow)) drop-shadow(0 0 3px var(--yellow))}
+.ccard.locked>*:not(.badge){opacity:.45}
+.ccard .badge{position:absolute;right:-4px;top:8%;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.ccard .badge svg{width:15px;height:15px}
+.prog{display:flex;align-items:center;gap:6px;margin:16px 2px 6px}
+.prog>img{width:50px;flex:0 0 auto}
+.prog .track{flex:1;height:20px;border-radius:99px;background:#0d1a2e;border:3px solid #0a1424;display:flex;gap:3px;padding:2px;box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
+.prog .track span{flex:1;border-radius:99px;background:#22385a}
+.prog .track span.on{background:linear-gradient(#ffd866,#e9aa1f);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.progtxt{text-align:center;color:#cfe0f3;font-weight:900;font-size:.9rem;margin-bottom:14px}
+.progtxt b{color:var(--yellow)}
+.ficha{position:relative;background:var(--paper);border-radius:6px 6px 14px 14px;padding:22px 14px 14px;box-shadow:0 5px 0 #c9ad73,0 10px 20px rgba(0,0,0,.3);background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(47,109,181,.1) 27px 28px)}
+.ficha .clipimg{position:absolute;top:-22px;left:10px;width:64px;transform:rotate(-6deg)}
+.ficha .stamp{position:absolute;top:10px;right:10px;border:3px solid var(--fcol,#2e8a4a);color:var(--fcol,#2e8a4a);font-family:var(--title);font-weight:400;text-transform:uppercase;font-size:.85rem;line-height:1;padding:3px 7px;border-radius:5px;transform:rotate(7deg)}
+.ficha .fase{margin-left:62px;color:var(--coral);font-weight:900;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase}
+.ficha h3{margin:2px 0 6px 62px;font-family:var(--title);font-weight:400;font-size:1.4rem;color:var(--navy);line-height:1.05;padding-right:70px}
+.ficha .story{margin:6px 0 10px;font-size:.98rem}
+.learn{display:flex;gap:8px;align-items:center;background:#fff7dc;border:2px dashed #e2c37a;border-radius:12px;padding:8px 10px;font-size:.92rem}
+.learn .kwb{flex:0 0 auto;background:var(--blue);color:#fff;font-family:var(--title);font-weight:400;border-radius:8px;padding:3px 9px;font-size:1rem;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.fact{background:#fff;border-radius:12px;border:2px solid #eadcc0;padding:6px 8px;font-size:.8rem;font-weight:900;color:var(--muted);line-height:1.15}
+.fact strong{display:block;font-family:var(--title);font-weight:400;font-size:1.25rem;color:var(--navy)}
+.suspects{display:flex;gap:8px;margin-top:6px;justify-content:center}
+.suspects .s{flex:1;min-width:0;max-width:84px;text-align:center;font-size:.74rem;font-weight:900;color:var(--navy)}
+.suspects .s span{display:block;aspect-ratio:3/4;background:linear-gradient(#cfe2f3,#f5e7c8);border:3px solid #fff;outline:1px solid #ddd;border-radius:3px;overflow:hidden;margin-bottom:2px;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.suspects .s span img,.suspects .s span svg{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.ficha .lbl2{margin-top:10px;font-weight:900;color:var(--navy);font-size:.85rem}
+.playrow{display:flex;align-items:center;gap:4px;margin-top:18px}
+.playrow .side{width:22%;flex:0 0 auto;position:relative}
+.playrow .side.conf::after{content:"Confidencial";position:absolute;left:4%;bottom:30%;transform:rotate(-14deg);border:2px solid #c2452b;color:#c2452b;font-family:var(--title);font-weight:400;font-size:.62rem;text-transform:uppercase;padding:1px 4px;border-radius:3px;background:rgba(255,255,255,.35)}
+.playrow .side.tr{transform:rotate(6deg)}
+.playrow .btn{flex:1;font-size:2rem;min-height:72px}
+.howto{margin-top:20px;background:var(--navy2);border-radius:16px;padding:12px 10px;box-shadow:0 4px 0 var(--navy-d)}
+.howto h4{margin:0 0 8px;text-align:center;color:#fff;font-family:var(--title);font-weight:400;font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em}
+.howto ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.howto li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:10px;padding:5px 8px;color:#e6eef8;font-size:.88rem;line-height:1.2}
+.howto li b{color:var(--yellow)}
+.howto li .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--navy-d);display:grid;place-items:center;font-family:var(--title);font-weight:400}
+.teacher{margin:16px 0 0;text-align:center;font-size:.85rem;color:#b9cbe2}
+.teacher button{background:none;border:none;color:var(--yellow);text-decoration:underline;font-weight:900;padding:4px}
 /* ---------- Exploração ---------- */
 .objective{display:flex;align-items:center;gap:10px;text-align:center}
 .objective .txt{flex:1}
@@ -440,17 +486,56 @@ function render(){const cur=current();
   renderSheet();}
 
 /* ===================== 01 Central ===================== */
-function vCentral(){const c=C(),i=caseIdx();
-  return `<section class="hero"><img src="img/detetive.png" alt="Menino detetive com lupa"><div class="logo" style="transform:rotate(-3deg)"><b>Detetives</b><i>em ação</i></div></section>
-<div class="pad">
-<div class="ribbon">Mapa de casos</div>
-<div class="cases">${CASES.map((p,j)=>{const open=isOpen(j),dn=S.solved.includes(p.id);
-  return `<button class="ccard ${p.id===c.id?"sel":""} ${open?"":"locked"}" style="--r:${rot(j)}" data-case="${p.id}" ${open?"":'aria-disabled="true"'} aria-label="Fase ${p.n}: ${p.title}${dn?", resolvido":open?"":", bloqueado"}">
-  <span class="pin"></span><span class="ph">Fase ${p.n}</span><b>${p.title}</b><img src="img/${CASE_ICONS[j]}.png" alt="">
-  ${dn?`<span class="badge" style="background:var(--ok)">${I.check}</span>`:open?"":`<span class="badge" style="background:#7d7d7d">${I.lock}</span>`}</button>`;}).join("")}</div>
-<div class="prog" aria-label="${S.solved.length} de 6 casos resolvidos"><span class="ico">${I.lupa}</span><span class="track">${CASES.map((p)=>`<span class="${S.solved.includes(p.id)?"on":""}"></span>`).join("")}</span><span class="ico">${I.flag}</span></div>
-<div class="paper tape selcase"><div><div class="k">${c.sub}</div><span class="concept">${c.concept}</span><div style="font-size:.95rem">${c.story}</div></div></div>
-<button class="btn" data-go="explorar" style="margin-top:16px;font-size:1.9rem">${S.solved.includes(c.id)?"Jogar de novo":cs().found.length?"Continuar":"Jogar"}</button>
+const LEARN={"SE":"fazer uma coisa só quando a condição é verdadeira.","SE / SENÃO":"escolher entre dois caminhos: um se for verdade, outro se não for.","E":"exigir duas condições verdadeiras ao mesmo tempo.","OU":"aceitar quando pelo menos uma das condições é verdadeira.","SENÃO SE":"testar várias condições, uma depois da outra, em ordem.","Combinação":"juntar SE, E e OU para resolver o mistério maior."};
+const CARD_COLOR=["az","or","az","or","az","or"];
+function vCentral(){const c=C(),i=caseIdx(),st=cs(),ks=Object.keys(c.suspects),dn=S.solved.includes(c.id);
+  const status=dn?["Resolvido","#2e8a4a"]:st.found.length?["Em andamento","#c9961d"]:["Novo caso","#2f6db5"];
+  return `<div class="home">
+<div class="mapboard">
+<svg class="paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#b98d55" stroke-width=".7" stroke-dasharray="2 1.6" opacity=".7"><path d="M4 48 Q30 40 50 50 T96 46"/><path d="M8 95 Q20 70 4 60"/><path d="M60 98 Q70 80 96 84"/></g></svg>
+<div class="top">
+ <img class="deco1" src="img/pasta-azul.png" alt="">
+ <img class="deco2" src="img/pasta-pegada.png" alt="">
+ <img class="mascot" src="img/detetive.png" alt="Menino detetive com lupa">
+ <div class="biglogo" aria-label="Detetives em Ação"><div class="l1"><img src="img/lupa-d.png" alt=""><b aria-hidden="true">etetives</b></div><i aria-hidden="true">em ação</i></div>
+ <img class="school" src="img/foto-escola.png" alt="">
+</div>
+<div class="fita">Mapa de casos</div>
+<img class="mappin" src="img/pin-laranja.png" alt="" style="left:-4px;top:47%">
+<img class="mappin" src="img/pin-azul.png" alt="" style="right:-4px;top:58%">
+<div class="cases">${CASES.map((p,j)=>{const open=isOpen(j),d=S.solved.includes(p.id);
+  return `<button class="ccard ${CARD_COLOR[j]} ${p.id===c.id?"sel":""} ${open?"":"locked"}" style="--r:${rot(j)}" data-case="${p.id}" ${open?"":'aria-disabled="true"'} aria-label="Fase ${p.n}: ${p.title}${d?", resolvido":open?"":", bloqueado"}">
+  <span class="ph">Fase ${p.n}</span><b>${p.title}</b><span class="cpt">${p.concept}</span><img src="img/${CASE_ICONS[j]}.png" alt="">
+  ${d?`<span class="badge" style="background:var(--ok)">${I.check}</span>`:open?"":`<span class="badge" style="background:#7d7d7d">${I.lock}</span>`}</button>`;}).join("")}</div>
+</div>
+<div class="prog" aria-hidden="true"><img src="img/badge-lupa.png" alt=""><span class="track">${CASES.map(p=>`<span class="${S.solved.includes(p.id)?"on":""}"></span>`).join("")}</span><img src="img/badge-bandeira.png" alt=""></div>
+<p class="progtxt"><b>${S.solved.length} de 6</b> casos resolvidos${S.solved.length<6?" · resolva um caso para abrir o próximo":" · parabéns, detetive!"}</p>
+<div class="ficha">
+ <img class="clipimg" src="img/pasta-clip.png" alt="">
+ <span class="stamp" style="--fcol:${status[1]}">${status[0]}</span>
+ <div class="fase">Fase ${c.n} de 6</div>
+ <h3>${c.sub}</h3>
+ <p class="story">${c.story}</p>
+ <div class="learn"><span class="kwb">${c.concept}</span><span>Neste caso você aprende a ${LEARN[c.concept]||"pensar com lógica."}</span></div>
+ <div class="facts">
+  <div class="fact"><strong>${ks.length}</strong>suspeitos para interrogar</div>
+  <div class="fact"><strong>${st.found.length}/${c.rooms.length}</strong>lugares investigados</div>
+ </div>
+ <div class="lbl2">Suspeitos:</div>
+ <div class="suspects">${ks.map(k=>`<div class="s"><span>${face(k,c.suspects[k].name)}</span>${c.suspects[k].name}</div>`).join("")}</div>
+</div>
+<div class="playrow">
+ <div class="side conf"><img src="img/pasta-clip.png" alt=""></div>
+ <button class="btn" data-go="explorar">${dn?"De novo":st.found.length?"Continuar":"Jogar"}</button>
+ <div class="side tr"><img src="img/foto-trofeu.png" alt=""></div>
+</div>
+<div class="howto"><h4>Como jogar</h4><ol>
+ <li><span class="n">1</span><span><b>Explore</b> o mapa da escola e encontre as pistas.</span></li>
+ <li><span class="n">2</span><span><b>Monte a regra</b> no laboratório com os blocos de lógica.</span></li>
+ <li><span class="n">3</span><span><b>Interrogue</b> os suspeitos: verdadeiro, falso ou ainda não sabemos?</span></li>
+ <li><span class="n">4</span><span><b>Deduza</b> no quadro quem pode ser descartado.</span></li>
+ <li><span class="n">5</span><span><b>Monte o cartão de provas</b> e resolva o caso!</span></li>
+</ol></div>
 <p class="teacher">Professor ou responsável? <button data-teacher>${S.unlockAll?"Voltar a bloquear as fases":"Liberar todas as fases"}</button></p>
 </div>`;}
 
