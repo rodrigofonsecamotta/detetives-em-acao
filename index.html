@@ -173,6 +173,15 @@ h2.t{font-family:var(--title);font-weight:400;color:var(--navy);font-size:1.6rem
 .room .st svg{width:18px;height:18px}
 .room .chal{position:absolute;left:-8px;top:-10px;background:var(--coral);color:#fff;border:2px solid #fff;border-radius:6px;font-size:.66rem;font-weight:900;padding:1px 6px;letter-spacing:.05em;text-transform:uppercase;transform:rotate(-6deg)}
 .room .deco{position:absolute;top:18px;left:50%;transform:translateX(-50%);height:44px;width:auto;opacity:.95}
+.imap{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;border:4px solid #9a7a4c;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.imap>img{width:100%;height:auto}
+.iroom{position:absolute;border:none;background:transparent;padding:0;display:flex;align-items:flex-end;justify-content:center;border-radius:14px}
+.iroom .mpin{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:36px;height:45px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
+.iroom .lbl{margin-bottom:6%;background:var(--navy);color:#fff;border:2px solid #fff;border-radius:8px;padding:3px 10px;font-weight:900;font-size:.9rem;line-height:1.1;box-shadow:0 3px 0 var(--navy-d)}
+.iroom .st{position:absolute;right:4%;top:6%;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:3px solid #fff}
+.iroom .st svg{width:16px;height:16px}
+.iroom .chal{position:absolute;left:4%;top:6%;background:var(--coral);color:#fff;border:2px solid #fff;border-radius:6px;font-size:.66rem;font-weight:900;padding:1px 6px;text-transform:uppercase;transform:rotate(-6deg)}
+.iroom:focus-visible{outline:4px solid var(--yellow)}
 .tray{position:relative;margin-top:24px;background:var(--paper);border-radius:16px;border:3px solid #d9bf8c;padding:22px 8px 10px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
 .tray .tlabel{position:absolute;top:-16px;left:14px;background:var(--navy);color:#fff;font-weight:900;padding:4px 14px;border-radius:8px;transform:rotate(-1.5deg);box-shadow:0 3px 0 var(--navy-d)}
 .items{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;scroll-snap-type:x mandatory}
@@ -579,7 +588,7 @@ const CASES=[
 
 /* ===================== Arte ===================== */
 /* Retratos que já têm imagem (pasta img/). Para trocar um desenho por imagem: coloque img/<nome>.png e acrescente o nome aqui. */
-const HAS_IMG=new Set(["lucas","marina","pedro","ana","bia","caio","duda","theo"]);
+const HAS_IMG=new Set(["lucas","marina","pedro","ana","bia","caio","duda","theo","lara"]);
 /* Aparência dos retratos desenhados em código (para quem ainda não tem imagem). */
 const LOOKS={
  lara:{skin:"#c98b62",hair:"#3b2416",style:"curly",shirt:"#ffffff",apron:"#F2C14E"},
@@ -674,6 +683,10 @@ const FLOOR={
  sala:"repeating-linear-gradient(90deg,#d6a46c 0 30px,#bb8a54 30px 33px)",
  informatica:"repeating-linear-gradient(90deg,#9aa5b1 0 28px,#7d8996 28px 31px)"
 };
+/* Ilustrações das salas, recortadas do mapa do modelo do Canva */
+const ROOMIMG={quadra:"sala-patio",patio:"sala-patio",vestiario:"sala-corredor",corredor:"sala-corredor",mural:"sala-corredor",estante:"sala-biblioteca",biblioteca:"sala-biblioteca",balcao:"sala-biblioteca",reforco:"sala-aula",sala:"sala-aula",controle:"sala-informatica",informatica:"sala-informatica",portao:"sala-portao"};
+/* Caso com o mapa ilustrado inteiro: posição de cada sala (% da imagem) */
+const BIGMAP={trofeu:{sala:[1,3,40,30],biblioteca:[57,5,42,27],corredor:[31,31,46,23],patio:[1,56,45,32],informatica:[58,58,41,29]}};
 const DECO={biblioteca:"ic-livro",estante:"ic-livro",informatica:"camera-seguranca",controle:"camera-seguranca"};
 function clueImg(c){const t=c.title.toLowerCase();
   if(/bilhete|caderno|registro|mural|marcador/.test(t))return "bilhete";
@@ -792,14 +805,17 @@ function sheetHowto(){return `<div class="sheet-h"><h3><small>Detetives em Açã
 function vExplorar(){const c=C(),st=cs(),puz=c.rooms.find(r=>r.puzzle);const n=c.rooms.length;
   return bar()+`<div class="pad">
 <div class="paper objective" style="margin-top:10px"><img src="img/ic-lupa.png" alt=""><div class="txt"><small>Objetivo · caso ${c.n}</small><strong>Abra os cadeados de lógica e encontre as pistas</strong></div><img src="img/camera.png" alt=""></div>
-<div class="map">${c.rooms.map((r,j)=>{const deco=DECO[r.k];
-  return `<button class="room ${n%2&&j===2?"wide":""}" style="--floor:${FLOOR[r.k]||"#d6a46c"}" data-room="${r.k}" aria-label="${r.name}${has(r.k)?", pista encontrada":""}">
-  ${MAPPIN}${deco?`<img class="deco" src="img/${deco}.png" alt="">`:""}${!has(r.k)?'<span class="chal">'+(r.puzzle?"Desafio":"Cadeado")+'</span>':""}
-  ${has(r.k)?`<span class="st" style="background:var(--ok)">${I.check}</span>`:""}<span class="lbl">${r.name}</span></button>`;}).join("")}</div>
+${roomsMap()}
 <div class="tray"><span class="tlabel">Inventário de pistas · ${st.found.length}/${n}</span>
 <div class="items">${c.rooms.map(r=>has(r.k)?`<button class="item" data-clue="${r.k}"><img src="img/${clueImg(r.clue)}.png" alt="">${r.clue.title}</button>`:`<div class="item empty"><span class="q">?</span>Não achada</div>`).join("")}</div></div>
 ${cont("laboratorio")}
 </div>`;}
+function roomsMap(){const c=C(),n=c.rooms.length,BM=BIGMAP[c.id];
+  const inner=r=>`${MAPPIN}${!has(r.k)?'<span class="chal">'+(r.puzzle?"Desafio":"Cadeado")+'</span>':""}${has(r.k)?`<span class="st" style="background:var(--ok)">${I.check}</span>`:""}<span class="lbl">${r.name}</span>`;
+  const label=r=>`aria-label="${r.name}${has(r.k)?", pista encontrada":""}"`;
+  if(BM)return `<div class="imap"><img src="img/mapa-escola.jpg" alt="Mapa ilustrado da escola">${c.rooms.map(r=>{const [x,y,w,h]=BM[r.k];return `<button class="iroom" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" data-room="${r.k}" ${label(r)}>${inner(r)}</button>`;}).join("")}</div>`;
+  return `<div class="map">${c.rooms.map((r,j)=>{const im=ROOMIMG[r.k],deco=!im&&DECO[r.k];
+    return `<button class="room ${n%2&&j===2?"wide":""}" style="--floor:${im?`url(img/${im}.jpg) center/cover no-repeat`:FLOOR[r.k]||"#d6a46c"}" data-room="${r.k}" ${label(r)}>${deco?`<img class="deco" src="img/${deco}.png" alt="">`:""}${inner(r)}</button>`;}).join("")}</div>`;}
 function sheetRoom(k){const r=C().rooms.find(x=>x.k===k),st=cs();
   let body;
   if(r.puzzle&&!has(k))body=puzzleUI(r);
